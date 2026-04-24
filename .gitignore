@@ -1,0 +1,29 @@
+# Hugo build output
+public/
+resources/_gen/
+
+# Hugo server
+.hugo_build.lock
+
+# Node
+node_modules/
+dist/
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment / secrets
+.env
+.env.*
+
+# Claude Code
+.claude/

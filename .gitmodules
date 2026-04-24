@@ -1,0 +1,3 @@
+[submodule "themes/elizaibeth-theme"]
+	path = themes/elizaibeth-theme
+	url = git@github.com:elizaibeth/elizaibeth-theme.git

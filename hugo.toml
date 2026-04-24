@@ -1,0 +1,7 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Elizaibeth - me, myself and ai'
+theme = 'elizaibeth-theme'
+
+[params]
+  googleFonts = 'Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500'
