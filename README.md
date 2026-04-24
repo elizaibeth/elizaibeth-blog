@@ -1,26 +1,8 @@
 # Elizaibeth - me, myself and ai
 
-A personal blog built with [Hugo](https://gohugo.io/).
+This is my personal blog [elizaibeth](https://elizaibeth.com/).
 
-## Getting started
-
-### Prerequisites
-
-- [Hugo](https://gohugo.io/installation/) (extended edition)
-- [Git](https://git-scm.com/)
-
-### Clone
-
-```bash
-git clone --recurse-submodules git@github.com:elizaibeth/elizaibeth.git
-cd elizaibeth
-```
-
-If you've already cloned without the submodule:
-
-```bash
-git submodule update --init
-```
+## So I can remember;
 
 ### Run locally
 
