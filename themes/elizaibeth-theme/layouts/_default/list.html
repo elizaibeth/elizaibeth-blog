@@ -13,14 +13,14 @@
     <article class="post-card">
       {{ if .Params.image }}
       <div class="post-card-image">
-        <a href="{{ .Permalink }}">
+        <a href="{{ .RelPermalink }}">
           <img src="{{ .Params.image }}" alt="{{ .Title }}" loading="lazy">
         </a>
       </div>
       {{ end }}
       <div class="post-card-content">
         <h2 class="post-card-title">
-          <a href="{{ .Permalink }}">{{ .Title }}</a>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         </h2>
         <div class="post-card-meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">
@@ -30,10 +30,10 @@
             <span class="reading-time">{{ .ReadingTime }} min read</span>
           {{ end }}
         </div>
-        <p class="post-card-summary">
+        <div class="post-card-summary">
           {{ .Summary | truncate 200 }}
-        </p>
-        <a href="{{ .Permalink }}" class="read-more">Read more &rarr;</a>
+        </div>
+        <a href="{{ .RelPermalink }}" class="read-more">Read more &rarr;</a>
       </div>
     </article>
     {{ end }}

@@ -2,6 +2,8 @@
 date = '2026-04-24T16:37:42+01:00'
 draft = false
 title = 'Hello World Again'
+categories = ["Personal"]
+tags = ["personal blog","blogging"]
 +++
 
 Hello Again World!

@@ -1,16 +1,27 @@
 baseURL = 'https://elizaibeth.com/'
 locale = 'en-gb'
 title = 'Elizaibeth - me, myself and ai'
-theme = 'elizaibeth-theme'
+theme = 'elizaibeth-2026'
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[related]
+  threshold = 0
+  includeNewer = true
+  toLower = true
+
+[[related.indices]]
+  name = "tags"
+  weight = 100
+
+[[related.indices]]
+  name = "categories"
+  weight = 50
+
+[[related.indices]]
+  name = "date"
+  weight = 10
 
 [params]
   googleFonts = 'Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500'
-
-[params.giscus]
-  repo = "elizaibeth/elizaibeth-blog"
-  repoID = "R_kgDOSL0NcA"
-  category = "Announcements"
-  categoryID = "DIC_kwDOSL0NcM4C7oDK"
-  mapping = "pathname"
-  theme = "preferred_color_scheme"
-  lang = "en"

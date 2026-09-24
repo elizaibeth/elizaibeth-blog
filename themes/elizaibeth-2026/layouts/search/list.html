@@ -1,0 +1,69 @@
+{{ define "main" }}
+<div class="index-page search-page">
+  <header class="page-header"><p class="eyebrow">Find something</p><h1>Search</h1><p>Search the complete archive by title, topic or phrase.</p></header>
+  <form class="search-form" role="search">
+    <label class="sr-only" for="search-input">Search posts</label>
+    <input id="search-input" type="search" placeholder="Try “wordpress”, “music”, or “promo code”" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <p class="search-status" aria-live="polite">Start typing to search.</p>
+  <div class="search-results" aria-live="polite"></div>
+  {{ $index := slice }}
+  {{ range where site.RegularPages "Section" "posts" }}
+    {{ $image := partial "post-image.html" . }}
+    {{ $entry := dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2 Jan 2006") "image" $image "excerpt" (.Plain | truncate 155) "text" (printf "%s %s %v %v" .Title .Plain .Params.tags .Params.categories) }}
+    {{ $index = $index | append $entry }}
+  {{ end }}
+  <script type="application/json" id="search-data">{{ $index | jsonify | safeJS }}</script>
+</div>
+<script>
+(function () {
+  const form = document.querySelector('.search-form');
+  const input = document.querySelector('#search-input');
+  const status = document.querySelector('.search-status');
+  const results = document.querySelector('.search-results');
+  const posts = JSON.parse(document.querySelector('#search-data').textContent || '[]');
+  function search() {
+    const query = input.value.trim().toLowerCase();
+    if (!query) { status.textContent = 'Start typing to search.'; results.replaceChildren(); return; }
+    const matches = posts.filter(post => post.text.toLowerCase().includes(query)).slice(0, 30);
+    status.textContent = matches.length + (matches.length === 1 ? ' result' : ' results');
+    results.replaceChildren(...matches.map(post => {
+      const article = document.createElement('article');
+      if (post.image) {
+        article.classList.add('has-image');
+        const thumbnailLink = document.createElement('a');
+        thumbnailLink.className = 'search-result-thumb';
+        thumbnailLink.href = post.url;
+        thumbnailLink.tabIndex = -1;
+        thumbnailLink.setAttribute('aria-hidden', 'true');
+        const image = document.createElement('img');
+        image.src = post.image;
+        image.alt = '';
+        image.loading = 'lazy';
+        thumbnailLink.append(image);
+        article.append(thumbnailLink);
+      }
+      const copy = document.createElement('div');
+      copy.className = 'search-result-copy';
+      const heading = document.createElement('h2');
+      const link = document.createElement('a');
+      link.href = post.url;
+      link.textContent = post.title;
+      heading.append(link);
+      const time = document.createElement('time');
+      time.textContent = post.date;
+      const excerpt = document.createElement('p');
+      excerpt.textContent = post.excerpt;
+      copy.append(heading, time, excerpt);
+      article.append(copy);
+      return article;
+    }));
+  }
+  form.addEventListener('submit', function (event) { event.preventDefault(); search(); });
+  input.addEventListener('input', search);
+  const query = new URLSearchParams(location.search).get('q');
+  if (query) { input.value = query; search(); }
+})();
+</script>
+{{ end }}

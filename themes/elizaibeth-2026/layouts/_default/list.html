@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="index-page">
+  <header class="page-header"><p class="eyebrow">Browse</p><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
+  {{ $paginator := .Paginate .Pages 12 }}
+  <div class="story-list">
+    {{ range $paginator.Pages }}
+    {{ $post := . }}
+    {{ $image := partial "post-image.html" . }}
+    <article class="story-row{{ if $image }} has-image{{ end }}">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+      {{ with $image }}<a class="story-thumb" href="{{ $post.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
+      <div class="story-row-copy"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Summary | plainify | truncate 190 }}</p></div>
+      <a class="row-arrow" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">&rarr;</a>
+    </article>
+    {{ end }}
+  </div>
+  {{ if gt $paginator.TotalPages 1 }}
+  <nav class="pagination" aria-label="Pagination">
+    {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">&larr; Newer</a>{{ else }}<span></span>{{ end }}
+    <span>Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">Older &rarr;</a>{{ else }}<span></span>{{ end }}
+  </nav>
+  {{ end }}
+</div>
+{{ end }}

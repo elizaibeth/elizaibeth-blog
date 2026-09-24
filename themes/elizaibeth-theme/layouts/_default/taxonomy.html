@@ -9,7 +9,7 @@
     <article class="post-card">
       <div class="post-card-content">
         <h2 class="post-card-title">
-          <a href="{{ .Permalink }}">{{ .Title }}</a>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         </h2>
         <div class="post-card-meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">
@@ -17,7 +17,7 @@
           </time>
         </div>
         <p class="post-card-summary">{{ .Summary | truncate 200 }}</p>
-        <a href="{{ .Permalink }}" class="read-more">Read more &rarr;</a>
+        <a href="{{ .RelPermalink }}" class="read-more">Read more &rarr;</a>
       </div>
     </article>
     {{ end }}

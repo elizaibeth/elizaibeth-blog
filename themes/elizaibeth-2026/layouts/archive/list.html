@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="index-page archive-page">
+  <header class="page-header"><p class="eyebrow">Everything, eventually</p><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
+  {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ range $posts.GroupByDate "2006" }}
+  <section class="archive-year" id="year-{{ .Key }}">
+    <h2>{{ .Key }} <span>{{ len .Pages }} posts</span></h2>
+    <ol>{{ range .Pages }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ol>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

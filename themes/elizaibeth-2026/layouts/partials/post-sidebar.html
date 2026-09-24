@@ -1,0 +1,38 @@
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<aside class="post-sidebar" aria-label="Quick navigation">
+  <section class="sidebar-section">
+    <h2>Find a post</h2>
+    <form class="sidebar-search" action="{{ "search/" | relURL }}" method="get" role="search">
+      <label class="sr-only" for="post-sidebar-search">Search posts</label>
+      <input id="post-sidebar-search" name="q" type="search" placeholder="Search the archive" autocomplete="off">
+      <button type="submit" aria-label="Search">&rarr;</button>
+    </form>
+  </section>
+
+  <section class="sidebar-section">
+    <h2>Recent posts</h2>
+    <ol class="sidebar-posts">
+      {{ range first 5 $posts }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></li>
+      {{ end }}
+    </ol>
+  </section>
+
+  {{ with site.Taxonomies.categories.ByCount }}
+  <section class="sidebar-section">
+    <h2>Categories</h2>
+    <ul class="sidebar-index">
+      {{ range first 10 . }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a><span>{{ .Count }}</span></li>{{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <section class="sidebar-section">
+    <h2>More browsing</h2>
+    <ul class="sidebar-index">
+      <li><a href="{{ "archive/" | relURL }}">Full archive</a></li>
+      <li><a href="{{ "tags/" | relURL }}">All topics</a></li>
+      {{ range first 6 ($posts.GroupByDate "2006") }}<li><a href="{{ "archive/" | relURL }}#year-{{ .Key }}">{{ .Key }}</a><span>{{ len .Pages }}</span></li>{{ end }}
+    </ul>
+  </section>
+</aside>

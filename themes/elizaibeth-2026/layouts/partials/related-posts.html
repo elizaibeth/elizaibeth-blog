@@ -1,0 +1,9 @@
+{{ $related := site.RegularPages.Related . | first 4 }}
+{{ with $related }}
+<section class="related-posts" aria-labelledby="related-title">
+  <h2 id="related-title">You may also like</h2>
+  <div class="related-list">
+    {{ range . }}<a href="{{ .RelPermalink }}"><span>{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></a>{{ end }}
+  </div>
+</section>
+{{ end }}

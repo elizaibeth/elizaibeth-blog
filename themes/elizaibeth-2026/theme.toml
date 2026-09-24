@@ -1,0 +1,11 @@
+# Theme metadata
+name = "elizaibeth-2026"
+license = "MIT"
+licenselink = "https://github.com/elizaibeth/elizaibeth-blog/blob/main/LICENSE"
+description = "An editorial notebook theme for Elizaibeth.com."
+homepage = "https://elizaibeth.com"
+min_version = "0.112.0"
+tags = ["blog", "personal", "editorial", "responsive"]
+
+[author]
+  name = "Elizaibeth"

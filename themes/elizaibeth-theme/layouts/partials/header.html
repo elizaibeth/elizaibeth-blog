@@ -1,12 +1,17 @@
 <header class="site-header">
   <div class="header-banner">
-    <a href="{{ .Site.BaseURL }}" aria-label="Home">
-      <img src="{{ "images/banner1527x322.jpg" | absURL }}" alt="{{ .Site.Title }}" class="banner-image">
+    <a class="header-hero" href="{{ "" | relURL }}" aria-label="{{ .Site.Title }} home"
+      style="background-image: url('{{ "images/banner1527x322.jpg" | relURL }}');">
+      <span class="header-hero-shade" aria-hidden="true"></span>
+      <span class="header-hero-copy">
+        <span class="header-hero-title">Elizaibeth</span>
+        <span class="header-hero-tagline">me, myself and ai</span>
+      </span>
     </a>
   </div>
   <div class="header-nav"
     {{ with .Site.Params.headerBg }}
-    style="background-image: url('{{ (printf "images/%s" .) | absURL }}'); background-size: cover; background-position: center;"
+    style="background-image: url('{{ (printf "images/%s" .) | relURL }}'); background-size: cover; background-position: center;"
     {{ end }}>
     <div class="header-inner">
       <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
@@ -14,6 +19,10 @@
       </button>
 
       <nav class="site-nav" role="navigation">
+        <a href="{{ "" | relURL }}" class="nav-link">Home</a>
+        <a href="{{ "archive/" | relURL }}" class="nav-link">Archive</a>
+        <a href="{{ "tags/" | relURL }}" class="nav-link">Topics</a>
+        <a href="{{ "search/" | relURL }}" class="nav-link">Search</a>
         {{ range .Site.Menus.main }}
           <a href="{{ .URL }}" class="nav-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}">
             {{ .Name }}

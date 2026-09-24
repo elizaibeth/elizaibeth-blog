@@ -7,35 +7,35 @@
   </section>
   {{ end }}
 
-  {{/* Recent posts */}}
+  {{/* Latest post and a simple reading list */}}
   <section class="recent-posts">
-    <h2 class="section-heading">Recent Posts</h2>
+    {{ $pages := where .Site.RegularPages "Section" "posts" }}
+    {{ with index $pages 0 }}
+    <article class="latest-post">
+      <p class="eyebrow">Latest from the notebook</p>
+      <h1 class="latest-post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+      <div class="post-card-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{ if .ReadingTime }}<span class="reading-time">{{ .ReadingTime }} min read</span>{{ end }}
+      </div>
+      <div class="latest-post-summary">{{ .Summary | truncate 280 }}</div>
+      <a href="{{ .RelPermalink }}" class="read-more">Read the latest post <span aria-hidden="true">&rarr;</span></a>
+    </article>
+    {{ end }}
+
+    <div class="reading-list-heading">
+      <h2 class="section-heading">More to read</h2>
+      <a href="{{ "archive/" | relURL }}" class="section-link">Browse the archive <span aria-hidden="true">&rarr;</span></a>
+    </div>
     <div class="post-list">
-      {{ $pages := where .Site.RegularPages "Section" "posts" }}
-      {{ range first 5 $pages }}
-      <article class="post-card">
-        {{ if .Params.image }}
-        <div class="post-card-image">
-          <a href="{{ .Permalink }}">
-            <img src="{{ .Params.image }}" alt="{{ .Title }}" loading="lazy">
-          </a>
+      {{ range first 5 (after 1 $pages) }}
+      <article class="post-row">
+        <div class="post-row-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time></div>
+        <div class="post-row-content">
+          <h3 class="post-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <div class="post-row-excerpt">{{ .Summary | truncate 150 }}</div>
         </div>
-        {{ end }}
-        <div class="post-card-content">
-          <h3 class="post-card-title">
-            <a href="{{ .Permalink }}">{{ .Title }}</a>
-          </h3>
-          <div class="post-card-meta">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">
-              {{ .Date.Format "January 2, 2006" }}
-            </time>
-            {{ if .ReadingTime }}
-              <span class="reading-time">{{ .ReadingTime }} min read</span>
-            {{ end }}
-          </div>
-          <p class="post-card-summary">{{ .Summary | truncate 200 }}</p>
-          <a href="{{ .Permalink }}" class="read-more">Read more &rarr;</a>
-        </div>
+        <a href="{{ .RelPermalink }}" class="post-row-arrow" aria-label="Read {{ .Title }}">&rarr;</a>
       </article>
       {{ end }}
     </div>
@@ -43,7 +43,7 @@
     {{ $pages := where .Site.RegularPages "Section" "posts" }}
     {{ if gt (len $pages) 5 }}
     <div class="view-all">
-      <a href="{{ "posts/" | absURL }}" class="view-all-link">View all posts &rarr;</a>
+      <a href="{{ "posts/" | relURL }}" class="view-all-link">View all posts &rarr;</a>
     </div>
     {{ end }}
   </section>

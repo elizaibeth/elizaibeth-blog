@@ -7,7 +7,12 @@
   <div class="site-wrapper">
     {{- partial "header.html" . -}}
     <main class="main-content">
-      {{- block "main" . }}{{- end }}
+      <div class="layout-shell">
+        {{- partial "sidebar.html" . -}}
+        <div class="page-column">
+          {{- block "main" . }}{{- end }}
+        </div>
+      </div>
     </main>
     {{- partial "footer.html" . -}}
   </div>

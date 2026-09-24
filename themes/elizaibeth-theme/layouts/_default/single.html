@@ -1,6 +1,9 @@
 {{ define "main" }}
 <article class="post">
   <header class="post-header">
+    {{ with .Params.categories }}
+      <p class="post-kicker">{{ delimit . " / " }}</p>
+    {{ end }}
     <h1 class="post-title">{{ .Title }}</h1>
     <div class="post-meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">
@@ -16,7 +19,7 @@
     {{ if .Params.tags }}
     <div class="post-tags">
       {{ range .Params.tags }}
-        <a href="{{ "tags/" | absURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>
+        <a href="{{ "tags/" | relURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>
       {{ end }}
     </div>
     {{ end }}
@@ -37,26 +40,28 @@
     <div class="post-categories">
       <span>Filed under:</span>
       {{ range .Params.categories }}
-        <a href="{{ "categories/" | absURL }}{{ . | urlize }}/">{{ . }}</a>
+        <a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>
       {{ end }}
     </div>
     {{ end }}
 
     <nav class="post-navigation">
       {{ with .PrevInSection }}
-        <a class="prev-post" href="{{ .Permalink }}">
+        <a class="prev-post" href="{{ .RelPermalink }}">
           <span class="nav-label">&larr; Previous</span>
           <span class="nav-title">{{ .Title }}</span>
         </a>
       {{ end }}
       {{ with .NextInSection }}
-        <a class="next-post" href="{{ .Permalink }}">
+        <a class="next-post" href="{{ .RelPermalink }}">
           <span class="nav-label">Next &rarr;</span>
           <span class="nav-title">{{ .Title }}</span>
         </a>
       {{ end }}
     </nav>
   </footer>
+
+  {{- partial "related-posts.html" . -}}
 
   {{- partial "comments.html" . -}}
 </article>

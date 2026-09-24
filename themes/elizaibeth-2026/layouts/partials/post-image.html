@@ -1,0 +1,8 @@
+{{- $image := .Params.image | default "" -}}
+{{- if not $image -}}
+  {{- $matches := findRESubmatch `<img[^>]+src=["']([^"']+)["']` .RawContent 1 -}}
+  {{- if gt (len $matches) 0 -}}
+    {{- $image = index (index $matches 0) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $image -}}

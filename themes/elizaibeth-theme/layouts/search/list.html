@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="search-page">
+  <header class="list-header">
+    <h1 class="list-title">Search</h1>
+    <p class="list-description">Search the complete archive by title, topic, or phrase.</p>
+  </header>
+  <form class="search-page-form" role="search">
+    <label class="sr-only" for="search-input">Search posts</label>
+    <div class="search-field search-field-large">
+      <input id="search-input" type="search" placeholder="Try “wordpress”, “music”, or “promo code”" autocomplete="off">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <p class="search-status" aria-live="polite">Start typing to search.</p>
+  <div class="search-results" aria-live="polite"></div>
+  {{ $index := slice }}
+  {{ range where site.RegularPages "Section" "posts" }}
+    {{ $entry := dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02") "text" (printf "%s %s %v %v" .Title .Plain .Params.tags .Params.categories) }}
+    {{ $index = $index | append $entry }}
+  {{ end }}
+  <script type="application/json" id="search-data">{{ $index | jsonify | safeJS }}</script>
+</div>
+{{ end }}

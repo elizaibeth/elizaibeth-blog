@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{ $posts := (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+<div class="home-page">
+  {{ with index $posts 0 }}
+  <article class="lead-story">
+    <div class="lead-copy">
+      <p class="eyebrow">Latest from the notebook</p>
+      <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+      <p class="story-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ if .ReadingTime }}<span>{{ .ReadingTime }} min read</span>{{ end }}</p>
+      {{ with .Params.categories }}
+      <ul class="topic-pills" aria-label="Categories">
+        {{ range first 3 . }}<li><a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}
+      </ul>
+      {{ end }}
+      <div class="lead-summary">{{ .Summary | plainify | truncate 250 }}</div>
+      <a class="story-link" href="{{ .RelPermalink }}">Read the latest post <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <a class="lead-art" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">
+      <img src="{{ "images/portrait.png" | relURL }}" alt="A woman with a red robot head sitting with a cup of tea">
+    </a>
+  </article>
+  {{ end }}
+
+  {{ with .Content }}<section class="home-intro">{{ . }}</section>{{ end }}
+
+  <section class="notebook-feed" aria-labelledby="notebook-heading">
+    <div class="section-heading-row">
+      <h2 id="notebook-heading">More from the notebook</h2>
+      <a href="{{ "archive/" | relURL }}">Browse the archive <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="story-list">
+      {{ range first 6 (after 1 $posts) }}
+      <article class="story-row">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+        <div class="story-row-copy">
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Summary | plainify | truncate 170 }}</p>
+          {{ with .Params.categories }}<p class="story-topics">{{ delimit (first 3 .) " · " }}</p>{{ end }}
+        </div>
+        <a class="row-arrow" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">&rarr;</a>
+      </article>
+      {{ end }}
+    </div>
+    {{ if gt (len $posts) 7 }}<p class="feed-more"><a href="{{ "posts/" | relURL }}">See all posts <span aria-hidden="true">&rarr;</span></a></p>{{ end }}
+  </section>
+</div>
+{{ end }}

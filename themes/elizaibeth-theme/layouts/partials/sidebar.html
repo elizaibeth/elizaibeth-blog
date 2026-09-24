@@ -1,0 +1,40 @@
+{{ $posts := where site.RegularPages "Section" "posts" }}
+<aside class="site-sidebar" aria-label="Blog navigation">
+  <section class="sidebar-section sidebar-search">
+    <h2 class="sidebar-title">Find a post</h2>
+    <form action="{{ "search/" | relURL }}" method="get" role="search">
+      <label class="sr-only" for="sidebar-search-input">Search posts</label>
+      <div class="search-field">
+        <input id="sidebar-search-input" name="q" type="search" placeholder="Search posts" autocomplete="off">
+        <button type="submit" aria-label="Search">Search</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="sidebar-section">
+    <h2 class="sidebar-title">Recent posts</h2>
+    <ol class="sidebar-posts">
+      {{ range first 5 $posts }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></li>
+      {{ end }}
+    </ol>
+  </section>
+
+  {{ with site.Taxonomies.categories.ByCount }}
+  <section class="sidebar-section">
+    <h2 class="sidebar-title">Categories</h2>
+    <ul class="sidebar-list">
+      {{ range first 12 . }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a><span>{{ .Count }}</span></li>{{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <section class="sidebar-section">
+    <h2 class="sidebar-title">More browsing</h2>
+    <ul class="sidebar-list">
+      <li><a href="{{ "tags/" | relURL }}">All topics</a></li>
+      <li><a href="{{ "categories/" | relURL }}">All categories</a></li>
+      {{ range $posts.GroupByDate "2006" }}<li><a href="{{ "archive/" | relURL }}#year-{{ .Key }}">{{ .Key }}</a><span>{{ len .Pages }}</span></li>{{ end }}
+    </ul>
+  </section>
+</aside>
