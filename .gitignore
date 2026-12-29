@@ -24,6 +24,10 @@ Thumbs.db
 # Environment / secrets
 .env
 .env.*
+.dev.vars
+
+# Wrangler (local Cloudflare tools)
+.wrangler/
 
 # Claude Code
 .claude/

@@ -1,0 +1,25 @@
+{{- /* The chat window. It stays hidden until chat.js runs, so without JavaScript there is no dead button. */ -}}
+{{- with .Site.Params.chat }}{{ if .enabled }}
+{{- $name := .name | default "Robot" }}
+<button class="chat-launch" type="button" data-open-chat hidden>
+  {{ partial "robot.html" (dict "class" "chat-launch-robot") }}
+  <span>{{ .button | default "Chat" }}</span>
+</button>
+<dialog class="chat" id="chat-dialog" aria-labelledby="chat-title">
+  <div class="chat-head">
+    {{ partial "robot.html" (dict "class" "chat-head-robot") }}
+    <h2 id="chat-title">{{ .title | default (printf "Chat with %s" $name) }}</h2>
+    <button class="chat-new" type="button" data-chat-reset>Start again</button>
+    <form method="dialog"><button class="chat-close" type="submit" aria-label="Close chat">Close</button></form>
+  </div>
+  <div class="chat-log" id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+  <form class="chat-form" id="chat-form">
+    <label class="sr-only" for="chat-input">Your message</label>
+    <input id="chat-input" type="text" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Type a message" required>
+    <button class="button" type="submit">Send</button>
+  </form>
+  <p class="chat-note">{{ .note | default "Your messages are sent to the chat service to get a reply." }}</p>
+</dialog>
+{{- $script := resources.Get "js/chat.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" data-bot-name="{{ $name }}" data-greeting="{{ .greeting | default "Hello. What would you like to talk about?" }}" defer></script>
+{{- end }}{{ end }}

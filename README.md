@@ -54,3 +54,25 @@ git submodule update --remote
 ## License
 
 THE "PISS OFF, BOTS" LICENSE
+
+## Chat window
+
+The Chat button on every page opens a chat with a Program Ogo bot. The page calls `/api/chat` on this site. That address is the function in `functions/api/chat.js`, which adds the API key and forwards the message to the chat service. The key is never in the page or in this repository.
+
+The deploy uploads the `functions` folder with the site. The function reads three settings from the Cloudflare Pages project `elizaibeth` (Settings > Variables and Secrets, Production):
+
+| Name | Value |
+| --- | --- |
+| `CHAT_API_URL` | The chat service address, ending in `/api/chat` |
+| `CHAT_API_KEY` | The API key of this blog's client. Add it as a secret |
+| `CHAT_BOT_ID` | The bot to talk to, for example `ogo` |
+
+Create the key in the `programogo-bot` project with `make api-key-add NAME=elizaibeth-blog BOTS=<botid>`. Set the three values before the deploy that should use them. Without them, the chat window says that it is not working.
+
+The words in the chat window (`name`, `title`, `greeting`) are in `[params.chat]` in `hugo.toml`. Set `enabled = false` there to hide the chat.
+
+`hugo server` does not run the function, so the chat does not answer in the normal preview. To try it locally, build the site, put the three settings in a `.dev.vars` file (it is gitignored), and run:
+
+```bash
+hugo && npx wrangler@3 pages dev public
+```

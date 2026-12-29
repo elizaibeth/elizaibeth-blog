@@ -1,0 +1,228 @@
+// The chat window. It talks to /api/chat on this site, which forwards each turn
+// to the chat service. The API key lives there, never in this file.
+(function () {
+  'use strict';
+
+  const API_URL = '/api/chat';
+  const STORE_KEY = 'chat';
+  const MAX_SAVED_MESSAGES = 60;
+  const UNAVAILABLE = 'Sorry, the chat is not working right now. Please try again later.';
+
+  const script = document.currentScript;
+  const botName = (script && script.dataset.botName) || 'Robot';
+  const greeting = (script && script.dataset.greeting) || 'Hello.';
+
+  const dialog = document.getElementById('chat-dialog');
+  const log = document.getElementById('chat-log');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+  const launchers = document.querySelectorAll('[data-open-chat]');
+  const resetButton = document.querySelector('[data-chat-reset]');
+
+  // Older browsers without <dialog> get no chat, and the button stays hidden.
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+
+  // The server keeps no conversation. The state comes back with each reply and
+  // is sent with the next message. It is saved for this tab only, so the
+  // conversation survives a move to another post.
+  let state = null;
+  let messages = [];
+  let busy = false;
+  let warmed = false;
+
+  function save() {
+    try {
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ state: state, messages: messages.slice(-MAX_SAVED_MESSAGES) }));
+    } catch (error) { /* private browsing, or storage is full */ }
+  }
+
+  function restore() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORE_KEY));
+      if (saved && Array.isArray(saved.messages)) {
+        state = saved.state || null;
+        messages = saved.messages.filter(function (message) {
+          return message && typeof message.text === 'string' && (message.who === 'bot' || message.who === 'you');
+        });
+      }
+    } catch (error) { /* nothing saved */ }
+  }
+
+  function scrollToEnd() {
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // Replies are plain text. Web addresses become links. Nothing from a reply is
+  // ever inserted as HTML.
+  function fillText(element, text) {
+    element.textContent = '';
+    const pattern = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>"')\]]+)/g;
+    let last = 0;
+    let match;
+    while ((match = pattern.exec(text)) !== null) {
+      element.append(text.slice(last, match.index));
+      const link = document.createElement('a');
+      link.href = match[2] || match[3];
+      link.textContent = match[1] || match[3];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      element.append(link);
+      last = pattern.lastIndex;
+    }
+    element.append(text.slice(last));
+  }
+
+  function addRow(who, text) {
+    const row = document.createElement('div');
+    row.className = 'chat-message chat-message--' + who;
+    const label = document.createElement('span');
+    label.className = 'chat-who';
+    label.textContent = who === 'bot' ? botName : 'You';
+    const body = document.createElement('p');
+    if (text !== undefined) fillText(body, text);
+    row.append(label, body);
+    log.append(row);
+    scrollToEnd();
+    return body;
+  }
+
+  function addMessage(who, text) {
+    addRow(who, text);
+    messages.push({ who: who, text: text });
+    save();
+  }
+
+  function clearReplies() {
+    log.querySelectorAll('.chat-replies').forEach(function (old) { old.remove(); });
+  }
+
+  // Quick replies: the bot can offer answers to pick. They go when one is used.
+  function addReplies(rich) {
+    const replies = (Array.isArray(rich) ? rich : []).filter(function (item) {
+      return item && item.type === 'reply' && typeof item.text === 'string' && item.text;
+    });
+    if (!replies.length) return;
+    const list = document.createElement('div');
+    list.className = 'chat-replies';
+    replies.slice(0, 6).forEach(function (item) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = item.text;
+      button.addEventListener('click', function () {
+        send(typeof item.postback === 'string' && item.postback ? item.postback : item.text, item.text);
+      });
+      list.append(button);
+    });
+    log.append(list);
+    scrollToEnd();
+  }
+
+  function setBusy(value) {
+    busy = value;
+    form.querySelector('button').disabled = value;
+  }
+
+  // text goes to the bot. shown is what the visitor sees, when it differs.
+  function send(text, shown) {
+    text = text.trim();
+    if (!text || busy) return;
+    setBusy(true);
+    clearReplies();
+    addMessage('you', shown || text);
+
+    const body = addRow('bot');
+    body.className = 'is-thinking';
+    body.setAttribute('aria-label', botName + ' is thinking');
+    body.innerHTML = '<i></i><i></i><i></i>';
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ input: text, state: state }),
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (data) {
+        state = data.state || null;
+        const reply = data.response || '…';
+        body.className = '';
+        body.removeAttribute('aria-label');
+        fillText(body, reply);
+        messages.push({ who: 'bot', text: reply });
+        save();
+        addReplies(data.rich);
+      })
+      .catch(function () {
+        // Not saved, so a failed turn does not come back after a page change.
+        body.className = '';
+        body.removeAttribute('aria-label');
+        body.textContent = UNAVAILABLE;
+      })
+      .finally(function () {
+        setBusy(false);
+        scrollToEnd();
+        input.focus();
+      });
+  }
+
+  // Ask the server to load the bot once per page, so the first reply is quicker.
+  function warm() {
+    if (warmed) return;
+    warmed = true;
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ warm: true }),
+    }).catch(function () {});
+  }
+
+  function openChat() {
+    warm();
+    if (!log.children.length) {
+      if (messages.length) {
+        messages.forEach(function (message) { addRow(message.who, message.text); });
+      } else {
+        addMessage('bot', greeting);
+      }
+    }
+    dialog.showModal();
+    scrollToEnd();
+    input.focus();
+  }
+
+  restore();
+
+  launchers.forEach(function (launcher) {
+    launcher.hidden = false;
+    launcher.addEventListener('click', function (event) {
+      event.preventDefault();
+      openChat();
+    });
+  });
+
+  // A click on the backdrop closes the window.
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+
+  if (resetButton) {
+    resetButton.addEventListener('click', function () {
+      if (busy) return;
+      state = null;
+      messages = [];
+      log.textContent = '';
+      addMessage('bot', greeting);
+      input.focus();
+    });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const text = input.value;
+    if (!text.trim() || busy) return;
+    input.value = '';
+    send(text);
+  });
+})();

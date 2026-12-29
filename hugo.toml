@@ -35,6 +35,14 @@ theme = 'elizaibeth-2026'
   linkedin = ''
   github = 'https://github.com/elizaibeth'
 
+# The chat window on every page. It talks to the function in functions/api/chat.js,
+# which holds the API key. Set enabled to false to hide it.
+[params.chat]
+  enabled = true
+  name = 'AI'
+  title = 'Chat to my AI'
+  greeting = 'Hello. What would you like to talk about?'
+
 # Video embeds: YouTube stores nothing about visitors until they press play, and Vimeo is asked not to track.
 [privacy.youtube]
   privacyEnhanced = true
