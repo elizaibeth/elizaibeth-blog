@@ -18,7 +18,7 @@
     <input id="chat-input" type="text" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Type a message" required>
     <button class="button" type="submit">Send</button>
   </form>
-  <p class="chat-note">{{ .note | default "Your messages are sent to the chat service to get a reply." }}</p>
+  <p class="chat-note">{{ .note | default "Please do not say anything personal. Chats are kept for 3 months." }} <a href="{{ "privacy/" | relURL }}">Privacy</a></p>
 </dialog>
 {{- $script := resources.Get "js/chat.js" | minify | fingerprint }}
 <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" data-bot-name="{{ $name }}" data-greeting="{{ .greeting | default "Hello. What would you like to talk about?" }}" defer></script>
