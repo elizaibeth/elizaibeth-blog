@@ -6,6 +6,8 @@ categories = ["Personal"]
 tags = ["personal blog","blogging"]
 +++
 
+![A smiling cartoon globe waving under the words hello world again, with stars and hearts around it](/images/hello-world-again.jpg)
+
 Hello Again World!
 
 I have decided after many years to resurrect my blog.

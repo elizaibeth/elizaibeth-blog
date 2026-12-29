@@ -6,7 +6,6 @@
       <h1>{{ .Site.Params.heroTitle | default "Robots, house music and whatever happened next." }}</h1>
       {{ with .Site.Params.heroText }}<p class="hero-lede">{{ . }}</p>{{ end }}
       <div class="hero-actions">
-        {{ with index $posts 0 }}<a class="button" href="{{ .RelPermalink }}">Read the latest post</a>{{ end }}
         <a class="button button--ghost" href="{{ "archive/" | relURL }}" data-lucky>Lucky dip</a>
       </div>
     </div>

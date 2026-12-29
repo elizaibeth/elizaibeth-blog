@@ -102,12 +102,13 @@ export async function onRequestPost(context) {
   } catch (error) {
     // Log the error type only. The message can include the service address.
     console.log('chat_error upstream_unreachable ' + (error && error.name));
-    return json({ error: 'Chat service unavailable.' }, 502);
+    return json({ error: 'Chat service unavailable.', reason: 'unreachable_' + (error && error.name) }, 502);
   }
 
   if (!response.ok) {
     console.log('chat_error upstream_http_error ' + response.status);
-    return json({ error: 'Chat service unavailable.' }, 502);
+    // The status code says what went wrong (401: key, 403: bot not allowed) and reveals nothing secret.
+    return json({ error: 'Chat service unavailable.', reason: 'upstream_' + response.status }, 502);
   }
 
   let data;
