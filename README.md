@@ -79,7 +79,7 @@ hugo && npx wrangler@3 pages dev public
 
 ## Search engines
 
-- `sitemap.xml` lists every page that search engines should index. `robots.txt` points to it.
+- `sitemap.xml` lists the posts, the home page, the plain pages, the categories and the archive. Topic (tag) pages are left out. `robots.txt` points to it.
 - A topic (tag) page with fewer than three posts is marked `noindex` and left out of the sitemap, as are the search page and the 404 page. Change the number in `themes/elizaibeth-2026/layouts/partials/is-thin.html`.
 - Each post carries structured data (`BlogPosting`) with its title, dates, picture, category and tags. The home page describes the blog and its author.
 - The description in search results is a post's `description` front matter if it has one, otherwise its opening words. The home page and lists use `description` in `[params]` in `hugo.toml`.
