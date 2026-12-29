@@ -47,6 +47,10 @@ theme = 'elizaibeth-2026'
   title = 'Chat to my AI'
   greeting = 'Hello. What would you like to talk about?'
 
+# Google Analytics. Leave googleId empty to turn analytics off.
+[params.analytics]
+  googleId = 'G-9E6P5LZQZD'
+
 # Video embeds: YouTube stores nothing about visitors until they press play, and Vimeo is asked not to track.
 [privacy.youtube]
   privacyEnhanced = true

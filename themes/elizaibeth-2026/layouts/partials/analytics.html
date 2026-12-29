@@ -1,0 +1,5 @@
+{{- /* Google Analytics. Set googleId in [params.analytics] in hugo.toml; leave it empty to turn analytics off. */ -}}
+{{- with .Site.Params.analytics }}{{ with .googleId }}
+{{- $script := resources.Get "js/analytics.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" data-id="{{ . }}" defer></script>
+{{- end }}{{ end }}

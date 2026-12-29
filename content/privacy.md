@@ -19,6 +19,12 @@ Chats can be used for future training of the bot. They could be sent to an LLM w
 
 The conversation is also saved in your browser tab, so it is still there when you move to another post. It goes when you close the tab.
 
+## Counting visits
+
+I use Google Analytics to count visits. It uses cookies and sends information about your visit to Google.
+
+If your browser is set to Do Not Track, the blog does not load Google Analytics.
+
 ## The rest of the blog
 
 The blog is hosted by Cloudflare and the chatbot runs on Amazon Web Services in London.
