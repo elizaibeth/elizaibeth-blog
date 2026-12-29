@@ -28,6 +28,10 @@ theme = 'elizaibeth-2026'
   # Home page intro. Edit these to change the big headline and the line under it.
   heroTitle = 'Me, talking about my favourite things: robots and house music.'
   heroText = '100% human generated content, complete with bad grammar and spelling mistakes.'
+  # Shown in search results and share previews for the home page and lists.
+  description = 'Me, talking about my favourite things: robots and house music. 100% human generated content, complete with bad grammar and spelling mistakes.'
+  # The name search engines show as the author of each post.
+  authorName = 'Elizabeth'
 
 # Social links shown in the footer. Paste a full profile address to show a link; leave empty to hide it.
 [params.social]

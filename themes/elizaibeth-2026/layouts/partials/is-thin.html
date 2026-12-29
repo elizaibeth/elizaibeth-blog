@@ -1,0 +1,2 @@
+{{- /* A topic page with fewer than three posts is thin: it stays out of search engines and the sitemap. Visitors can still use it. */ -}}
+{{- return (and (eq .Kind "term") (eq .Data.Plural "tags") (lt (len .Pages) 3)) -}}

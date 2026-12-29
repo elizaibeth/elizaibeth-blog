@@ -1,0 +1,11 @@
+{{- /* One line that describes the page, for search results and share previews. */ -}}
+{{- $description := site.Params.description -}}
+{{- if .Description -}}
+  {{- $description = .Description -}}
+{{- else if .IsPage -}}
+  {{- /* A post or page: its opening words, on one line. */ -}}
+  {{- with .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 }}{{ $description = . }}{{ end -}}
+{{- else if eq .Kind "term" -}}
+  {{- $description = printf "Posts about %s on %s." .Title site.Title -}}
+{{- end -}}
+{{- return $description -}}

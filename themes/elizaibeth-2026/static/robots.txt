@@ -32,3 +32,5 @@ Disallow: /
 
 User-agent: cohere-ai
 Disallow: /
+
+Sitemap: https://elizaibeth.com/sitemap.xml

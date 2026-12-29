@@ -1,0 +1,2 @@
+{{- /* Pages that search engines should not list: the 404 page, the search page and thin topic pages. */ -}}
+{{- return (or (eq .Kind "404") (eq .Section "search") (partial "is-thin.html" .)) -}}

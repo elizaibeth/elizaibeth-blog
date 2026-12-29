@@ -1,0 +1,8 @@
+{{- /* The address search engines should use. Each page of the paginated post list is its own address, so older posts are not hidden behind page 1. */ -}}
+{{- $url := .Permalink -}}
+{{- if and (eq .Kind "section") (eq .Section "posts") -}}
+  {{- /* The same call as _default/list.html, so Hugo reuses one paginator. */ -}}
+  {{- $pager := .Paginate .Pages 12 -}}
+  {{- $url = $pager.URL | absURL -}}
+{{- end -}}
+{{- return $url -}}
