@@ -1,9 +1,15 @@
 {{ $related := site.RegularPages.Related . | first 4 }}
 {{ with $related }}
-<section class="related-posts" aria-labelledby="related-title">
-  <h2 id="related-title">You may also like</h2>
-  <div class="related-list">
-    {{ range . }}<a href="{{ .RelPermalink }}"><span>{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></a>{{ end }}
-  </div>
+<section class="sidebar-section">
+  <h2>You may also like</h2>
+  <ol class="sidebar-posts">
+    {{ range . }}
+    {{- $image := partial "post-image.html" . -}}
+    <li data-cat="{{ with .Params.categories }}{{ index . 0 | urlize }}{{ end }}">
+      {{ with $image }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}{{ partial "robot.html" (dict "class" "sidebar-robot") }}{{ end }}
+      <div><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></div>
+    </li>
+    {{ end }}
+  </ol>
 </section>
 {{ end }}

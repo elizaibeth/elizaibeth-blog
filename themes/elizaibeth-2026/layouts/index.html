@@ -1,47 +1,59 @@
 {{ define "main" }}
 {{ $posts := (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
 <div class="home-page">
-  {{ with index $posts 0 }}
-  <article class="lead-story">
-    <div class="lead-copy">
-      <p class="eyebrow">Latest from the notebook</p>
-      <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
-      <p class="story-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ if .ReadingTime }}<span>{{ .ReadingTime }} min read</span>{{ end }}</p>
-      {{ with .Params.categories }}
-      <ul class="topic-pills" aria-label="Categories">
-        {{ range first 3 . }}<li><a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}
-      </ul>
-      {{ end }}
-      <div class="lead-summary">{{ .Summary | plainify | truncate 250 }}</div>
-      <a class="story-link" href="{{ .RelPermalink }}">Read the latest post <span aria-hidden="true">&rarr;</span></a>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>{{ .Site.Params.heroTitle | default "Robots, house music and whatever happened next." }}</h1>
+      {{ with .Site.Params.heroText }}<p class="hero-lede">{{ . }}</p>{{ end }}
+      <div class="hero-actions">
+        {{ with index $posts 0 }}<a class="button" href="{{ .RelPermalink }}">Read the latest post</a>{{ end }}
+        <a class="button button--ghost" href="{{ "archive/" | relURL }}" data-lucky>Lucky dip</a>
+      </div>
     </div>
-    <a class="lead-art" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">
-      <img src="{{ "images/portrait.png" | relURL }}" alt="A woman with a red robot head sitting with a cup of tea">
-    </a>
-  </article>
-  {{ end }}
+    <div class="hero-art">
+      <div class="sunburst" aria-hidden="true"></div>
+      <img src="{{ "images/portrait.png" | relURL }}" width="1024" height="1536" alt="A woman with a red robot head sitting with a cup of tea">
+    </div>
+  </section>
 
   {{ with .Content }}<section class="home-intro">{{ . }}</section>{{ end }}
 
-  <section class="notebook-feed" aria-labelledby="notebook-heading">
+  <section class="home-section" aria-labelledby="latest-heading">
     <div class="section-heading-row">
-      <h2 id="notebook-heading">More from the notebook</h2>
-      <a href="{{ "archive/" | relURL }}">Browse the archive <span aria-hidden="true">&rarr;</span></a>
+      <h2 id="latest-heading">Latest posts</h2>
+      <a href="{{ "posts/" | relURL }}">All posts</a>
     </div>
-    <div class="story-list">
-      {{ range first 6 (after 1 $posts) }}
-      <article class="story-row">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
-        <div class="story-row-copy">
-          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p>{{ .Summary | plainify | truncate 170 }}</p>
-          {{ with .Params.categories }}<p class="story-topics">{{ delimit (first 3 .) " · " }}</p>{{ end }}
-        </div>
-        <a class="row-arrow" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">&rarr;</a>
-      </article>
-      {{ end }}
+    <div class="card-grid">
+      {{ range first 3 $posts }}{{ partial "post-card.html" . }}{{ end }}
     </div>
-    {{ if gt (len $posts) 7 }}<p class="feed-more"><a href="{{ "posts/" | relURL }}">See all posts <span aria-hidden="true">&rarr;</span></a></p>{{ end }}
   </section>
+
+  {{ with .Site.Taxonomies.categories.ByCount }}
+  <section class="home-section shelves" aria-label="Posts by category">
+    {{ range first 2 . }}
+    <div class="shelf" data-cat="{{ .Page.Title | urlize }}">
+      <div class="section-heading-row">
+        <h2>{{ .Page.Title }}</h2>
+        <a href="{{ .Page.RelPermalink }}">All {{ .Page.Title | lower }} posts</a>
+      </div>
+      <ol class="shelf-list">
+        {{ range first 5 .Pages.ByDate.Reverse }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></li>
+        {{ end }}
+      </ol>
+    </div>
+    {{ end }}
+  </section>
+
+  <section class="home-section" aria-labelledby="shelves-heading">
+    <div class="section-heading-row">
+      <h2 id="shelves-heading">Browse by category</h2>
+      <a href="{{ "tags/" | relURL }}">All topics</a>
+    </div>
+    <div class="chip-row">
+      {{ range . }}<a class="chip chip--large" data-cat="{{ .Page.Title | urlize }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}
+    </div>
+  </section>
+  {{ end }}
 </div>
 {{ end }}

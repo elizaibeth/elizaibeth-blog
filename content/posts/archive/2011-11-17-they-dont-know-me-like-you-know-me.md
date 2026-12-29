@@ -8,7 +8,7 @@ tags = ["house music","music","jackin house"]
 +++
 
 <div> 
-<em>Archived image unavailable: chiciwantyourlove12</em>
+
 </div>	
 <br><br>
 
@@ -22,4 +22,4 @@ With the two immortal lines…..<br><br>
 We had that good sh*t and we had that other sh*t :D<br><br>
 They don’t know me like you know me.<br>
 <br>SAY NO MORE<br></p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/VubniUWuONc?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=VubniUWuONc loading=lazy >}}

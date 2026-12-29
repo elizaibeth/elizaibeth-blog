@@ -9,4 +9,4 @@ tags = ["house music","music"]
 
 <p>The sweet deep soulful sounds of Jerah.<br>
 </p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/NrJen5vR0_Q?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=NrJen5vR0_Q loading=lazy >}}

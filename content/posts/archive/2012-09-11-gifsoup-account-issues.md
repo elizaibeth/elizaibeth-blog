@@ -7,7 +7,6 @@ categories = ["Code"]
 tags = ["design","web tools","robots"]
 +++
 
-<a href="http://dl.dropbox.com/u/58173950/RobotsDancing/dancing-robot_l_GIFSoup.com6.gif"><img src="https://dl.dropbox.com/u/58173950/RobotsDancing/dancing-robot_l_GIFSoup.com6.gif" alt="Dancing Robot" title="Dancing Robot"></a>
 
 <p>Why oh why oh why won’t my GifSoup password work… and more importantly why oh why wont the password reset on the site work. But even more annoyingly why oh why won’t the site admin answer my questions… :(</p>
 <p>Hours and hours and hours I spent painstakingly generating 30+ gifs ready for some fun little web project have been lost to the void that is my inaccessible account.</p>

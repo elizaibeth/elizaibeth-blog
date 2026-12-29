@@ -18,5 +18,3 @@ The first person to get automatically associated with a dog (through face recogn
 <p>The winner gets a can of Pedigree Chum.</p>
 <p>Please join in and help use destroy this evil algorithm before it destroys us.</p>
 <p><strong>Together we can cease the evil that is stealth face recognition.</strong></p>
-<p><strong></strong><br>
-<iframe src="https://www.facebook.com/plugins/likebox.php?href=http%3A%2F%2Fwww.facebook.com%2Fpages%2FOperation-Dog-Tag%2F138871196195310&amp;width=600&amp;colorscheme=dark&amp;show_faces=true&amp;border_color&amp;stream=true&amp;header=true&amp;height=427" width="320" height="240"></iframe></p>

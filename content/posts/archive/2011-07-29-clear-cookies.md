@@ -7,13 +7,12 @@ categories = ["Code"]
 tags = ["personal favourites","web security","browser privacy"]
 +++
 
-<p><a href="http://www.istockphoto.com/sarahperu"><img src="https://www.istockphoto.com/images/referral_badges/languages/english/728x90.gif" alt="View My Portfolio"></a><br></p>
 
 	
 	
 
 
-	<div> 
+<div>
 <img width="300" height="288" src="/images/archive/2011/07/ccc-300x288.gif" alt="ccc" title="ccc" loading="lazy">
 </div>	
 <br><br>

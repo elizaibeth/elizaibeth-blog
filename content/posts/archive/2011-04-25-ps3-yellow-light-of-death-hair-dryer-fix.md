@@ -8,7 +8,7 @@ tags = ["hardware","playstation","repair"]
 +++
 
 <p>I followed the instructions on the following video and fixed my yellow light of death error on the PS3 and I AM SO HAPPY that i didnt have to take anything apart or heat gun ANYTHING as that would have totally ruined my bank holiday monday……</p>
-<p><iframe title="YouTube video player" width="480" height="390" src="https://www.youtube.com/embed/cPowgiEOHXc" allowfullscreen></iframe></p>
+{{< youtube id=cPowgiEOHXc loading=lazy >}}
 
 	
 									

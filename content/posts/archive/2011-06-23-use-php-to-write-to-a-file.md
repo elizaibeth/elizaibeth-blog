@@ -7,8 +7,6 @@ categories = ["Code"]
 tags = ["code snippets","programming","php"]
 +++
 
-<div> <em>Archived image unavailable: article-page-main-ehow-images-a06-g1-e1-use-php-write-text-file-800x800</em>
-</div>
 <p>This is how you write to a file in PHP.</p>
 <p>The first example overwrites any existing data in the file.<br> </p>
 <pre>

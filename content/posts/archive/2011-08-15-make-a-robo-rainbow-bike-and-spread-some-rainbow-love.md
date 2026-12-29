@@ -7,13 +7,12 @@ categories = ["Culture"]
 tags = ["activism","robots","counterculture"]
 +++
 
-<p><a href="http://www.istockphoto.com/sarahperu"><img src="https://www.istockphoto.com/images/referral_badges/languages/english/728x90.gif" alt="View My Portfolio"></a><br></p>
 
 	
 	
 
 
-	<div> 
+<div>
 <img width="300" height="180" src="/images/archive/2011/08/robo_rainbow.jpg" alt="Rainbow Graffiti Bike" title="Rainbow Graffiti Bike" loading="lazy">
 </div>	
 <br><br>
@@ -28,4 +27,4 @@ Robo engineering, spreading happiness with rainbows, sticking one finger up at t
 Things do not get much better than this.<br>
 Except of course when I make mine using my tandem. DOUBLE RAINBOW!!!!!</p>
 
-<p><iframe src="https://player.vimeo.com/video/19374769" width="500" height="281"></iframe></p>
+{{< vimeo 19374769 >}}

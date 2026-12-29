@@ -17,12 +17,12 @@ It kept us amused for days… (it didn’t last long, but we had fun).</p>
 Unfortunately the room and the skills were not half as good as anything below.<br>
 But memory has a great way of making thing seem much better than they were.</p>
 <p>Long live the roller disco. especially when its house all night long</p>
-<p><iframe width="600" height="338" src="https://www.youtube.com/embed/pwrnwkBEZGU?feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="600" height="338" src="https://www.youtube.com/embed/Al0tBc-WQCo?feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="600" height="338" src="https://www.youtube.com/embed/Uv4Rd68eteI?feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="600" height="450" src="https://www.youtube.com/embed/oupBwRBSdWU?feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=pwrnwkBEZGU loading=lazy >}}
+{{< youtube id=Al0tBc-WQCo loading=lazy >}}
+{{< youtube id=Uv4Rd68eteI loading=lazy >}}
+{{< youtube id=oupBwRBSdWU loading=lazy >}}
 <p>^^ check @ 1:20 </p>
-<p><iframe width="600" height="450" src="https://www.youtube.com/embed/GUu7pxR2naA?feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=GUu7pxR2naA loading=lazy >}}
 <p>^^ check @ 14:00</p>
 <p>and finally something to make you smile</p>
-<p><iframe width="600" height="450" src="https://www.youtube.com/embed/R1RMjcwqCTw?feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=R1RMjcwqCTw loading=lazy >}}

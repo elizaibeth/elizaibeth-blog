@@ -8,4 +8,4 @@ tags = ["house music","music"]
 +++
 
 <p>Detroit Grand Pubahs – <b>Sandwiches</b> </p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/94IdL3djJVU?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=94IdL3djJVU loading=lazy >}}

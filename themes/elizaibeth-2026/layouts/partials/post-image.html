@@ -1,7 +1,12 @@
+{{- /* Thumbnail for a post: the front matter image, else the first image hosted on this site, else the first image of any kind. */ -}}
 {{- $image := .Params.image | default "" -}}
 {{- if not $image -}}
-  {{- $matches := findRESubmatch `<img[^>]+src=["']([^"']+)["']` .RawContent 1 -}}
-  {{- if gt (len $matches) 0 -}}
+  {{- /* Matches both HTML images and Markdown images. */ -}}
+  {{- $matches := findRESubmatch `(?:<img[^>]+src=["']|!\[[^\]]*\]\()([^"'\s)]+)` .RawContent -}}
+  {{- range $matches -}}
+    {{- if and (not $image) (hasPrefix (index . 1) "/") }}{{ $image = index . 1 }}{{ end -}}
+  {{- end -}}
+  {{- if and (not $image) (gt (len $matches) 0) -}}
     {{- $image = index (index $matches 0) 1 -}}
   {{- end -}}
 {{- end -}}

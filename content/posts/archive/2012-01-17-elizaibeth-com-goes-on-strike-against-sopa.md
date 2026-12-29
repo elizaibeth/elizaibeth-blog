@@ -7,7 +7,7 @@ categories = ["Culture"]
 tags = ["counterculture","sopa","internet freedom"]
 +++
 
-<p><em>Archived image unavailable</em><br>
+<p>
 Tomorrow from 8am EST to 8pm EST this website will be going on strike. </p>
 <p>Today, the Elizaibeth.com announced its decision to black out Elizaibeth.com between the hours of 8AM EST and 8PM EST, worldwide, on Wednesday, January 18. This blackout is a protest against proposed legislation in the US the Stop Online Piracy Act (SOPA) in the U.S. House of Representatives, and the PROTECT IP Act (PIPA) in the U.S. Senate—that, if passed, would seriously damage the free and open Internet, including Elizabeth.com.</p>
 <p>It is the opinion of Elizaibeth.com that both of these bills, if passed, would be devastating to the free and open web.</p>
@@ -27,5 +27,5 @@ var a=new Date;if(18==a.getDate()&amp;&amp;0==a.getMonth()&amp;&amp;2012==a.getF
 
 
 
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/JhwuXNv8fJM?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/WJIuYgIvKsc?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=JhwuXNv8fJM loading=lazy >}}
+{{< youtube id=WJIuYgIvKsc loading=lazy >}}

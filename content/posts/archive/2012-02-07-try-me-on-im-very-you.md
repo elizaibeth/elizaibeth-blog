@@ -9,4 +9,4 @@ tags = ["house music","music"]
 
 <p>just because sometimes you have to go back….<br>
 Not way back… just back</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/snYrnrBeBl0?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=snYrnrBeBl0 loading=lazy >}}

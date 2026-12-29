@@ -33,15 +33,15 @@ tags = ["counterculture","video","television","nuclear anxiety"]
 ** Children born since the attacks are educationally stunted and speak a broken form of English<br>
 ** Stillborn and deformed babies</p>
 <p>Yuk, blurghgh – No wonder I used to have nightmares as a child about nuclear wars.</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/Zhi7qbtX51s?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/MIWCt5kOIdk?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/CGY17l2BY_Y?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/C2aInX0KTd4?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/LcoJytucuOc?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/PXaDe0o11xI?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/RaIIHQBN8Ds?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/gJTw9DDEqUs?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/z-Jm9Qzbk18?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/jY6XIFKzhGU?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/5wIWC3U21zg?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/CyiQEXmeF0E?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=Zhi7qbtX51s loading=lazy >}}
+{{< youtube id=MIWCt5kOIdk loading=lazy >}}
+{{< youtube id=CGY17l2BY_Y loading=lazy >}}
+{{< youtube id=C2aInX0KTd4 loading=lazy >}}
+{{< youtube id=LcoJytucuOc loading=lazy >}}
+{{< youtube id=PXaDe0o11xI loading=lazy >}}
+{{< youtube id=RaIIHQBN8Ds loading=lazy >}}
+{{< youtube id=gJTw9DDEqUs loading=lazy >}}
+{{< youtube id=z-Jm9Qzbk18 loading=lazy >}}
+{{< youtube id=jY6XIFKzhGU loading=lazy >}}
+{{< youtube id=5wIWC3U21zg loading=lazy >}}
+{{< youtube id=CyiQEXmeF0E loading=lazy >}}

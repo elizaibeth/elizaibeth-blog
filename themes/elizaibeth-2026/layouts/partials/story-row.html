@@ -1,0 +1,12 @@
+{{- $post := . -}}
+{{- $image := partial "post-image.html" . -}}
+{{- $category := "" -}}
+{{- with .Params.categories }}{{ $category = index . 0 }}{{ end -}}
+<article class="story-row{{ if $image }} has-image{{ end }}" data-cat="{{ $category | urlize }}">
+  <div class="story-row-copy">
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ with $category }}<span class="cat-label">{{ . }}</span>{{ end }}</p>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary | plainify | truncate 190 }}</p>
+  </div>
+  {{ with $image }}<a class="story-thumb" href="{{ $post.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
+</article>

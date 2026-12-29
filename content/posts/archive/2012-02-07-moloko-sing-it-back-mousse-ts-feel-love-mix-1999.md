@@ -8,4 +8,4 @@ tags = ["house music","music","dj mixes"]
 +++
 
 <p>Guilty pleasure? – Perhaps</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/6Y9-F4xM5gQ?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=6Y9-F4xM5gQ loading=lazy >}}

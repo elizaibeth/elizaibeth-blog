@@ -8,7 +8,7 @@ tags = ["centos","linux","operating systems","command line","programming"]
 +++
 
 <div> 
-<em>Archived image unavailable: linuxmusic_300x200</em>
+
 </div>	
 
 <p>I hate Centos. But I have to use it. One of the main drawbacks for a soundgirl like me is that I cant listen to m4a formats using Rhythmbox.</p>

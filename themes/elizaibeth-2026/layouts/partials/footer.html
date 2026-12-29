@@ -1,9 +1,19 @@
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-signoff">Notes on code, music, machines and whatever happened next.</p>
+    <div class="footer-lead">
+      <p class="footer-signoff">Notes on code, music, machines and whatever happened next.</p>
+      <a class="button button--ghost" href="{{ "archive/" | relURL }}" data-lucky>Lucky dip: read a random post</a>
+    </div>
     <div class="footer-meta">
-      <p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
-      <p>Powered by <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> &middot; Theme: elizaibeth-2026</p>
+      <p>&copy; 2010&ndash;{{ now.Year }} {{ .Site.Title }}</p>
+      <p>
+        {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS feed</a>{{ end }}
+        {{ with .Site.Params.social.x }}<a href="{{ . }}" rel="me noopener" target="_blank">X</a>{{ end }}
+        {{ with .Site.Params.social.linkedin }}<a href="{{ . }}" rel="me noopener" target="_blank">LinkedIn</a>{{ end }}
+        {{ with .Site.Params.social.github }}<a href="{{ . }}" rel="me noopener" target="_blank">GitHub</a>{{ end }}
+        <span>Powered by <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span>
+        <span>Theme: elizaibeth-2026</span>
+      </p>
     </div>
     <p class="footer-fact">Elizaibeth.com is the best blog in the world.</p>
   </div>

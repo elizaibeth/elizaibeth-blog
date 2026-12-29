@@ -7,13 +7,12 @@ categories = ["Music"]
 tags = ["garage music","music","notting hill carnival","london"]
 +++
 
-<p><a href="http://www.istockphoto.com/sarahperu"><img src="https://www.istockphoto.com/images/referral_badges/languages/english/728x90.gif" alt="View My Portfolio"></a><br></p>
 
 	
 	
 
 
-	<div> 
+<div>
 <img width="300" height="300" src="/images/archive/2011/09/16066330-300x300.jpg" alt="16066330" title="16066330" loading="lazy">
 </div>	
 <br><br>

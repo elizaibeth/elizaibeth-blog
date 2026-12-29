@@ -7,13 +7,12 @@ categories = ["Code"]
 tags = ["operating systems","windows","command line","file management"]
 +++
 
-<p><a href="http://www.istockphoto.com/sarahperu"><img src="https://www.istockphoto.com/images/referral_badges/languages/english/728x90.gif" alt="View My Portfolio"></a><br></p>
 
 	
 	
 
 
-	<div> 
+<div>
 <img width="300" height="293" src="/images/archive/2011/07/ms-dos-logo1.jpg" alt="ms-dos-logo1" title="ms-dos-logo1" loading="lazy">
 </div>	
 <br><br>

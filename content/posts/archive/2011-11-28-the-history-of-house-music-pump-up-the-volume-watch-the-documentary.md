@@ -20,18 +20,18 @@ tags = ["garage music","music","house music","jackin house","counterculture","vi
 <p>I have collected together all the parts to the brilliant Channel4 series called Pump up the Volume, which has everything and everyone from the old skool right up until … the Year 2000 when this was released…. ENJOY!!!!</p>
 <p>If you want to get the sound track … you can get it on Amazon here……</p>
 
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/EznncXgJqyU?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/Jd8W7pbxTsQ?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/BdrOfLUbDCA?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/pvdUPd-sz7c?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/LfFmgWV-ji0?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/mFy1amYcmB0?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/K7cCdAHA4nw?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/p5Z7Vx-Jq-E?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/YDrpYUCA_KM?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/5ne1WuC-T2k?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/M3QFGR4PQhg?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/A0cCJsOMBA8?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/st1D3Ut1PJs?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/Ck7sikIMCus?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/zGM4W_OdOHA?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=EznncXgJqyU loading=lazy >}}
+{{< youtube id=Jd8W7pbxTsQ loading=lazy >}}
+{{< youtube id=BdrOfLUbDCA loading=lazy >}}
+{{< youtube id=pvdUPd-sz7c loading=lazy >}}
+{{< youtube id=LfFmgWV-ji0 loading=lazy >}}
+{{< youtube id=mFy1amYcmB0 loading=lazy >}}
+{{< youtube id=K7cCdAHA4nw loading=lazy >}}
+{{< youtube id=p5Z7Vx-Jq-E loading=lazy >}}
+{{< youtube id=YDrpYUCA_KM loading=lazy >}}
+{{< youtube id=5ne1WuC-T2k loading=lazy >}}
+{{< youtube id=M3QFGR4PQhg loading=lazy >}}
+{{< youtube id=A0cCJsOMBA8 loading=lazy >}}
+{{< youtube id=st1D3Ut1PJs loading=lazy >}}
+{{< youtube id=Ck7sikIMCus loading=lazy >}}
+{{< youtube id=zGM4W_OdOHA loading=lazy >}}

@@ -1,0 +1,13 @@
+{{- /* The site mascot. Pass dict "class" "..." and optionally "mood" "sad". */ -}}
+<svg class="robot {{ .class }}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  <path class="robot-antenna" d="M16 8V3.5" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+  <circle class="robot-bulb" cx="16" cy="3" r="2"/>
+  <rect class="robot-head" x="4" y="8" width="24" height="21" rx="4"/>
+  <circle class="robot-eye" cx="11.5" cy="16" r="2.7"/>
+  <circle class="robot-eye" cx="20.5" cy="16" r="2.7"/>
+  {{- if eq .mood "sad" }}
+  <path class="robot-mouth-line" d="M11 24.5q5-3.5 10 0" fill="none" stroke-width="2" stroke-linecap="round"/>
+  {{- else }}
+  <rect class="robot-mouth" x="10" y="21.5" width="12" height="3.4" rx="1"/>
+  {{- end }}
+</svg>

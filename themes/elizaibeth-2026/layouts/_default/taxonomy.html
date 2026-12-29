@@ -1,17 +1,8 @@
 {{ define "main" }}
-<div class="index-page">
-  <header class="page-header page-header--taxonomy"><p class="eyebrow">Topic</p><h1>{{ .Title }}</h1></header>
+<div class="index-page" data-cat="{{ .Title | urlize }}">
+  <header class="page-header page-header--taxonomy"><h1>{{ .Title }}</h1><p>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</p></header>
   <div class="story-list">
-    {{ range .Pages }}
-    {{ $post := . }}
-    {{ $image := partial "post-image.html" . }}
-    <article class="story-row{{ if $image }} has-image{{ end }}">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
-      {{ with $image }}<a class="story-thumb" href="{{ $post.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
-      <div class="story-row-copy"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Summary | plainify | truncate 190 }}</p></div>
-      <a class="row-arrow" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">&rarr;</a>
-    </article>
-    {{ end }}
+    {{ range .Pages }}{{ partial "story-row.html" . }}{{ end }}
   </div>
 </div>
 {{ end }}

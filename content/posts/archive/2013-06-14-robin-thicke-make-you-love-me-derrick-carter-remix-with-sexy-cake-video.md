@@ -19,4 +19,4 @@ Definitely something for ladies.</p>
 A sexy video to accompany a Derrick Carter equally sexy remix of <b>Make You Love Me</b><br>
 Made by myself… i know my skills are immense.<br>
 Only matched by my numchuck and computer hacking skills</p>
-<p><iframe width="600" height="450" src="https://www.youtube.com/embed/zzCQX-3j0KU?feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=zzCQX-3j0KU loading=lazy >}}

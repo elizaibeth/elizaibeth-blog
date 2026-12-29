@@ -1,5 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script>
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
 {{ with .Params.author }}<meta name="author" content="{{ . }}">{{ end }}
@@ -12,12 +21,21 @@
 {{ with .Site.Params.googleFonts }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family={{ . }}&display=swap" rel="stylesheet">
+<link href="{{ printf "https://fonts.googleapis.com/css2?family=%s&display=swap" . | safeURL }}" rel="stylesheet">
 {{ end }}
-{{ $style := resources.Get "css/style.css" | minify | fingerprint }}
+{{ $style := slice (resources.Get "css/style.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 <meta property="og:title" content="{{ .Title | default .Site.Title }}">
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 200 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
-{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ else }}<meta property="og:image" content="{{ "images/banner1527x322.jpg" | absURL }}">{{ end }}
+{{ $shareImage := "" }}{{ if .IsPage }}{{ $shareImage = partial "post-image.html" . }}{{ end }}
+<meta property="og:image" content="{{ $shareImage | default "images/banner1527x322.jpg" | absURL }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+{{- /* Share previews use the same picture as og:image, which Hugo's built-in twitter_cards partial cannot see. */}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Title | default .Site.Title }}">
+<meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 200 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+<meta name="twitter:image" content="{{ $shareImage | default "images/banner1527x322.jpg" | absURL }}">
+{{- /* Hugo's built-in search-engine metadata: title, dates, word count and keywords. */}}
+{{ partial "schema.html" . }}

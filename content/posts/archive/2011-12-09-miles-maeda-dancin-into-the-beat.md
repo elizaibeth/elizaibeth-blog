@@ -9,4 +9,4 @@ tags = ["disco","music","house music"]
 
 <p>I MISS 2010<br>
 :(</p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/gYRxJOjNjKI?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=gYRxJOjNjKI loading=lazy >}}

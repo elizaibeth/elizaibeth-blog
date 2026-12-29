@@ -10,4 +10,4 @@ tags = ["house music","music","video","robots"]
 <p>Robots and house music and an accordion.<br>
 I made this because obviously these are the things the internet needs more of.</p>
 <p>Hope you enjoy it.</p>
-<p><iframe width="600" height="450" src="https://www.youtube.com/embed/OTY5ay2vvHo?feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=OTY5ay2vvHo loading=lazy >}}

@@ -7,4 +7,4 @@ categories = ["Music"]
 tags = ["inland knights","house music","music"]
 +++
 
-<p><iframe width="245" height="169" src="https://www.youtube.com/embed/bMIDBtF80pc" allowfullscreen></iframe></p>
+{{< youtube id=bMIDBtF80pc loading=lazy >}}

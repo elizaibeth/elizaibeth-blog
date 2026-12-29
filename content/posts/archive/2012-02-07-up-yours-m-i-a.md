@@ -9,7 +9,7 @@ tags = ["music","alternative music"]
 
 <p>I 
 </p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/ZrGzdJEEAJs?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=ZrGzdJEEAJs loading=lazy >}}
 <p>With the immortal lines</p>
 <p>Dial-a-bride from sri lanka<br>
 Found herself a yorkshire banker</p>
@@ -19,7 +19,7 @@ Paid him with her knees up<br>
 Year later, started to ease up<br>
 Got her own way, shouted out ‘see ya’</p>
 <p>And Bucky Gun Down </p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/VNJ96imMskk?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=VNJ96imMskk loading=lazy >}}
 <p>With the immortal lines</p>
 <p>Can I get control<br>
 Do you like me vulnerable<br>
@@ -30,14 +30,14 @@ Steel, lion you’re the boss<br>
 Yeah, you’re so do-able<br>
 Grind me down sugar slow</p>
 <p>And some totally mental Galang – Sholay Laughing man remix</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/MYLIo4fn5-k?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=MYLIo4fn5-k loading=lazy >}}
 <p>with the immortal lyrics</p>
 <p>Who the hell is huntin’ you?<br>
 In the BMW<br>
 How the hell they find you?<br>
 1 4 7′d you</p>
 <p>And the totally mega Timberland / MIA – Come Around</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/i8adhAzkENY?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=i8adhAzkENY loading=lazy >}}
 <p>with the immortal lyrics</p>
 <p>In a faraway land we got shit made<br>
 Ray-Ban shades, warheads laid<br>
@@ -55,7 +55,7 @@ We black market, we black made<br>
 We hit shit out when it rains<br>
 Would you come down and catch my train?<br>
 Would you run down and play this game?</p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/HBECisSkAu4?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=HBECisSkAu4 loading=lazy >}}
 <p>with the immortal lyrics</p>
 <p>When you go Rwanda Congo<br>
 Take me on ya genocide tour<br>

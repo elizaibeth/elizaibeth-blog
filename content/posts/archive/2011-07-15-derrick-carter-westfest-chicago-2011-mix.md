@@ -13,4 +13,3 @@ tags = ["house music","music","jackin house","dj mixes","derrick carter"]
 
 <p>It’s nearly time. Nearly nearly time. After what has probably been the most worst year of my life and hiding from the big bad world 2 things remain. So far this year I have been to a total of two nights. Maya Jane Coles @ Face and half of Inland Knights in Sheffield somewhere. But in preperation for what will be one of the most wickedest do’s ever Cream Classic avec monsieur Derrick Carter @ Face dans 6th Août here is his West Fest Mix for us to put our make up onto and practise our dance routines to. Ofcourse where it gets so deadly i have to express myself I commented make sure you do too   <a href="http://soundcloud.com/r_co/derrick-carter-live-westfest">Derrick Carter Live @ Westfest, Chicago – 2011</a> by <a href="http://soundcloud.com/r_co">R_co</a></p>
 <p>SEE YOU AT THE FRONT!</p>
-<p><img src="https://livebrum.co.uk/allbrum/events/41386/original/25562.jpg?1303461770"></p>

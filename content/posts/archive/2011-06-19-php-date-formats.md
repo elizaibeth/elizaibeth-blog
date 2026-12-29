@@ -7,8 +7,6 @@ categories = ["Code"]
 tags = ["php","programming"]
 +++
 
-<div> <em>Archived image unavailable: Typography_08_Sm</em>
-</div>
 <table>
 <caption><b>The following characters are recognized in the<br> <i>format</i> parameter string</b></caption>
 <thead><tr>

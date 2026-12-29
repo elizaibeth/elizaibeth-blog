@@ -8,7 +8,7 @@ tags = ["house music","music","jackin house","dj mixes"]
 +++
 
 <div> 
-<em>Archived image unavailable: Snake-Eating-Self-Graphic</em>
+
 </div>	
 <br><br>
 

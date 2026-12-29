@@ -7,13 +7,12 @@ categories = ["Music"]
 tags = ["house music","music","jackin house","inland knights","da sunlounge"]
 +++
 
-<p><a href="http://www.istockphoto.com/sarahperu"><img src="https://www.istockphoto.com/images/referral_badges/languages/english/728x90.gif" alt="View My Portfolio"></a><br></p>
 
 	
 	
 
 
-	<div> 
+<div>
 <img width="300" height="233" src="/images/archive/2011/07/AMY19_1349238a-300x233.jpg" alt="AMY19_1349238a" title="AMY19_1349238a" loading="lazy">
 </div>	
 <br><br>
@@ -27,5 +26,5 @@ tags = ["house music","music","jackin house","inland knights","da sunlounge"]
 <p>Play it LOUD.</p>
 
 <div>
- <iframe width="425" height="349" src="https://www.youtube.com/embed/yOZ90POUhWA" allowfullscreen></iframe>
+ {{< youtube id=yOZ90POUhWA loading=lazy >}}
 </div>

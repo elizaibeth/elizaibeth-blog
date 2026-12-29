@@ -54,17 +54,8 @@ Reinitialise the ANNIE Gazetteer.</p>
 <ol>
 <li>Click on the Processing Resources menu item</li>
 <li>Click on ANNIE Gazetteer from the list</li>
-<div>
-<em>Archived image unavailable: gate developer tutorial - click on ANNIE Gazetteer</em><p>gate developer tutorial – click on ANNIE Gazetteer</p>
-</div>
 <li>Right click the ANNIE Gazetteer option to load open the sub menu</li>
 <li>Click ‘Reinitialise’ to reload the gazetteer with your new files</li>
 </ol>
-<div>
-<em>Archived image unavailable: gate developer tutorial - click Reinitialise to reload the ANNIE Gazetteer</em><p>gate developer tutorial – click Reinitialise to reload the ANNIE Gazetteer</p>
-</div>
 <p>Step 6.<br>
 Run the ANNIE Application and make sure all the changes have gone through.</p>
-<div>
-<em>Archived image unavailable: gate developer tutorial - run ANNIE Application to ensure changes have been successful</em><p>gate developer tutorial – run ANNIE Application to ensure changes have been successful</p>
-</div>

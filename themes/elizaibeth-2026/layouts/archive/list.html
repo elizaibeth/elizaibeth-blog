@@ -1,11 +1,17 @@
 {{ define "main" }}
 <div class="index-page archive-page">
-  <header class="page-header"><p class="eyebrow">Everything, eventually</p><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
+  <header class="page-header"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
   {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ with site.Taxonomies.categories.ByCount }}
+  <div class="archive-filter chip-row" role="group" aria-label="Filter by category">
+    <button class="chip chip--large" type="button" data-filter="" aria-pressed="true">Everything <small>{{ len $posts }}</small></button>
+    {{ range . }}<button class="chip chip--large" type="button" data-cat="{{ .Page.Title | urlize }}" data-filter="{{ .Page.Title | urlize }}" aria-pressed="false">{{ .Page.Title }} <small>{{ .Count }}</small></button>{{ end }}
+  </div>
+  {{ end }}
   {{ range $posts.GroupByDate "2006" }}
   <section class="archive-year" id="year-{{ .Key }}">
     <h2>{{ .Key }} <span>{{ len .Pages }} posts</span></h2>
-    <ol>{{ range .Pages }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ol>
+    <ol>{{ range .Pages }}<li data-cats="{{ range .Params.categories }}{{ . | urlize }} {{ end }}" data-cat="{{ with .Params.categories }}{{ index . 0 | urlize }}{{ end }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ol>
   </section>
   {{ end }}
 </div>

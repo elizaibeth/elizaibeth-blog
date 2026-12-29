@@ -1,0 +1,15 @@
+{{- $post := . -}}
+{{- $image := partial "post-image.html" . -}}
+{{- $category := "" -}}
+{{- with .Params.categories }}{{ $category = index . 0 }}{{ end -}}
+<article class="card" data-cat="{{ $category | urlize }}">
+  <a class="card-art" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{- if $image }}<img src="{{ $image }}" alt="" loading="lazy">{{ else }}{{ partial "robot.html" (dict "class" "card-robot") }}{{ end -}}
+  </a>
+  <div class="card-body">
+    {{ with $category }}<a class="chip" href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="card-summary">{{ .Summary | plainify | truncate 120 }}</p>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ if .ReadingTime }}<span>{{ .ReadingTime }} min read</span>{{ end }}</p>
+  </div>
+</article>

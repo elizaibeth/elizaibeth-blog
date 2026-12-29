@@ -1,3 +1,11 @@
 {{ define "main" }}
-<div class="error-page"><p class="eyebrow">Lost in the archive</p><h1>404</h1><p>This page appears to have wandered off for tea.</p><a class="story-link" href="{{ "" | relURL }}">Back home &rarr;</a></div>
+<div class="error-page">
+  {{ partial "robot.html" (dict "class" "error-robot" "mood" "sad") }}
+  <h1>404</h1>
+  <p>This page appears to have wandered off for tea.</p>
+  <div class="hero-actions">
+    <a class="button" href="{{ "" | relURL }}">Back home</a>
+    <a class="button button--ghost" href="{{ "archive/" | relURL }}" data-lucky>Lucky dip</a>
+  </div>
+</div>
 {{ end }}

@@ -8,7 +8,6 @@ tags = ["music","listening"]
 +++
 
 <div>
-<em>Archived image unavailable: Evil Virus</em><p>Evil Virus</p>
 </div>The end of a hellish boring night.
 <p>First of all I noticed that my Gmail and AIM email accounts were taking ages to log in.<br>
 Then I noticed a suspicious status bar status…</p>

@@ -1,0 +1,5 @@
+{{- /* Publishes the list of post URLs that the lucky dip button picks from. */ -}}
+{{- $urls := slice -}}
+{{- range where site.RegularPages "Section" "posts" }}{{ $urls = $urls | append .RelPermalink }}{{ end -}}
+{{- $resource := resources.FromString "lucky.json" ($urls | jsonify) -}}
+{{- return $resource.RelPermalink -}}

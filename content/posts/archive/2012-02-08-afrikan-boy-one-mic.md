@@ -7,4 +7,4 @@ categories = ["Music"]
 tags = ["music","alternative music"]
 +++
 
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/0OJ3lEgDcCU?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=0OJ3lEgDcCU loading=lazy >}}

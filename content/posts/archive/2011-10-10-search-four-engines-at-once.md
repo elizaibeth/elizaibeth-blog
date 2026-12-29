@@ -7,13 +7,12 @@ categories = ["Code"]
 tags = ["web tools","search engines"]
 +++
 
-<p><a href="http://www.istockphoto.com/sarahperu"><img src="https://www.istockphoto.com/images/referral_badges/languages/english/728x90.gif" alt="View My Portfolio"></a><br></p>
 
 	
 	
 
 
-	<div> 
+<div>
 <img width="300" height="225" src="/images/archive/2011/10/search-300x225.jpg" alt="search" title="search" loading="lazy">
 </div>	
 <br><br>

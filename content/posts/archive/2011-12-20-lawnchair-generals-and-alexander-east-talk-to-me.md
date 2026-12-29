@@ -9,4 +9,4 @@ tags = ["house music","music"]
 
 <p>Lawnchair Generals And Alexander East – Talk To Me (Rhythm Plates Mix)- Bside<br>
 A sultry seductive remix of this beautiful song.</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/mE5_vf-7hVI?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=mE5_vf-7hVI loading=lazy >}}

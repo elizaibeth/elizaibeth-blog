@@ -21,17 +21,17 @@ I had a little look around and decided these people below where the coolest!</p>
 <p>I love them all!</p>
 
 <p>Robots and House Music and a MadPad</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/u0fHbYA6D24?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=u0fHbYA6D24 loading=lazy >}}
 <p><a href="http://fiverr.com/stephan_87/record-a-madpad-soundboard-multi-screen-video-for-you-saying-anything-you-like" title="Fiverr">http://fiverr.com/stephan_87/record-a-madpad-soundboard-multi-screen-video-for-you-saying-anything-you-like</a></p>
 <p>Robots and House Music and a Ninja and an Hadouken</p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/IhyB9J54JDc?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=IhyB9J54JDc loading=lazy >}}
 <p><a href="http://fiverr.com/nitrohotfire/make-a-cool-30-second-or-longer-ninja-video" title="Robots and House Music">http://fiverr.com/nitrohotfire/make-a-cool-30-second-or-longer-ninja-video</a></p>
 <p>Robots and House Music and an Acordion</p>
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/OTY5ay2vvHo?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=OTY5ay2vvHo loading=lazy >}}
 <p><a href="http://fiverr.com/squeezeboxhero/video-a-singing-telegram-with-accordion" title="Robots and House Music">http://fiverr.com/squeezeboxhero/video-a-singing-telegram-with-accordion</a></p>
 <p>Robots and House Music and a Cheesy Commercial</p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/mKfDdteEGY0?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=mKfDdteEGY0 loading=lazy >}}
 <p><a href="http://fiverr.com/sos_elite_media/create-a-stylish-30-sec-commercial-for-your-website-product-or-your-business" title="Robots and House Music">http://fiverr.com/sos_elite_media/create-a-stylish-30-sec-commercial-for-your-website-product-or-your-business</a></p>
 <p>Robots and House Music and a Rapping Hot Dog</p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/9jI6HpCQ-Ss?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=9jI6HpCQ-Ss loading=lazy >}}
 <p><a href="http://fiverr.com/haleylujah/write-a-short-cheesy-rap-on-the-topic-of-your-choice-and-perform-it-on-video-dressed-as-a-hot-dog" title="Robots and House Music">http://fiverr.com/haleylujah/write-a-short-cheesy-rap-on-the-topic-of-your-choice-and-perform-it-on-video-dressed-as-a-hot-dog</a></p>

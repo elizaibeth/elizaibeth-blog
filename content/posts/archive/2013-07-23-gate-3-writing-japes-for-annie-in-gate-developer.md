@@ -41,11 +41,5 @@ C:\Program Files\GATE_Developer_7.1\plugins\ANNIE\resources\NE\main.jape
 
 <p><strong>Step 5.</strong><br>
 Now back in the UI run reinitialise the ANNIE NE Transducer</p>
-<div>
-<em>Archived image unavailable: gate developer tutorial - click Reinitialise to reload the new JAPE grammars</em><p>gate developer tutorial – click Reinitialise to reload the new JAPE grammars</p>
-</div>
 <p><strong>Step 6.</strong><br>
 Run the ANNIE application and check the JAPES are successful.</p>
-<div>
-<em>Archived image unavailable: gate developer tutorial - run ANNIE Application to ensure changes have been successful</em><p>gate developer tutorial – run ANNIE Application to ensure changes have been successful</p>
-</div>

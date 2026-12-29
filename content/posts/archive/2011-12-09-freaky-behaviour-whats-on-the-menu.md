@@ -9,4 +9,4 @@ tags = ["house music","music","jackin house"]
 
 <p>GET UR FREEEAAKKKK ON</p>
 
-<p><iframe width="500" height="375" src="https://www.youtube.com/embed/n2yhsDRNwWk?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=n2yhsDRNwWk loading=lazy >}}

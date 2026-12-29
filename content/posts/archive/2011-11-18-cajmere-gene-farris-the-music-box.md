@@ -8,7 +8,7 @@ tags = ["disco","music","house music","jackin house"]
 +++
 
 <div> 
-<em>Archived image unavailable: 2323905-pool-ball-7-on-green-velvet</em>
+
 </div>	
 <br><br>
 
@@ -18,4 +18,4 @@ tags = ["disco","music","house music","jackin house"]
 
 
 <p>Robot men dancing to house music on the soul train. TRIPLE WIN!</p>
-<p><iframe width="500" height="281" src="https://www.youtube.com/embed/doYePD4yeMM?fs=1&amp;feature=oembed" allowfullscreen></iframe></p>
+{{< youtube id=doYePD4yeMM loading=lazy >}}

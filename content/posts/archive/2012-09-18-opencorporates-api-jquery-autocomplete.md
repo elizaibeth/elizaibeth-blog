@@ -11,7 +11,6 @@ tags = ["code snippets","programming","web development","web experiments","jquer
 This field has been linked to the Open Corporates API and compiles a list of suggested active companies based upon the search.<br>
 Give it a go below and if you want the code its all there!<br>
 </p>
-<p><a href="/code-demos/opencorp_jquery.html">Demo the Open Corporates Auto Complete</a></p>
 <p>You will need to sign up for an <b>OpenCorporates</b>.com account so you can get an API key, but it is so simple and quick I wouldn’t worry about that.<br>
 <a href="http://opencorporates.com/users/sign_in" title="http://opencorporates.com/users/sign_in">http://<i>opencorporates</i>.com/users/sign_in</a>  </p>
 

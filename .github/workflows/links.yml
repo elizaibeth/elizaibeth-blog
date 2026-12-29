@@ -1,0 +1,31 @@
+name: Check external links
+
+# A report only: old posts link to plenty of sites that have since died, so this never blocks a deploy.
+# Read the results in the run's summary page.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.160.1'
+          extended: true
+
+      - name: Build
+        run: hugo
+
+      - name: Check links to other websites
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --root-dir ${{ github.workspace }}/public --exclude '^https://elizaibeth\.com' 'public/**/*.html'
+          fail: false

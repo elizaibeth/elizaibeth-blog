@@ -11,5 +11,5 @@ tags = ["music","listening"]
 I 
 I think it is going to be one of my desert island discs.</p>
 <p>Press play and EENNJJOOYYYYYYYYY</p>
-<p><iframe width="425" height="349" src="https://www.youtube.com/embed/Ocvu-Mn3IAo" allowfullscreen></iframe></p>
+{{< youtube id=Ocvu-Mn3IAo loading=lazy >}}
 <p>There is something we can all learn from this video… If you are gonna do it … do it </p>

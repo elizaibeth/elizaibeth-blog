@@ -22,6 +22,10 @@ jobs:
       - name: Build
         run: hugo
 
+      # Stops the deploy if a post links to a page or image on this site that does not exist.
+      - name: Check internal links and images
+        run: python3 scripts/check-links.py public
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
