@@ -88,33 +88,8 @@
     });
   }
 
-  // Posts: build an "On this page" list when a post has enough headings to need one.
   const content = document.querySelector('.post-content');
   if (content) {
-    const headings = Array.from(content.querySelectorAll('h2, h3')).filter(function (heading) {
-      return heading.textContent.trim();
-    });
-    if (headings.length >= 3) {
-      const toc = document.createElement('nav');
-      toc.className = 'post-toc';
-      toc.setAttribute('aria-label', 'On this page');
-      const title = document.createElement('p');
-      title.textContent = 'On this page';
-      const list = document.createElement('ol');
-      headings.forEach(function (heading, index) {
-        if (!heading.id) heading.id = 'section-' + (index + 1);
-        const item = document.createElement('li');
-        if (heading.tagName === 'H3') item.className = 'is-sub';
-        const link = document.createElement('a');
-        link.href = '#' + heading.id;
-        link.textContent = heading.textContent.trim();
-        item.append(link);
-        list.append(item);
-      });
-      toc.append(title, list);
-      content.before(toc);
-    }
-
     // Copy buttons on code blocks.
     if (navigator.clipboard) {
       content.querySelectorAll('pre').forEach(function (block) {
