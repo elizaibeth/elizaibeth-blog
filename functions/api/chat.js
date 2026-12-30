@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/chat
 //
 // The chat window on the blog calls this address. This function adds the API
-// key and forwards the turn to the Program Ogo chat service, so the key and the
+// key and forwards the turn to the Program OGo chat service, so the key and the
 // service address never appear in the page.
 //
 // Settings, in the Cloudflare Pages project (Settings > Variables and Secrets):
@@ -11,6 +11,7 @@
 
 const MAX_INPUT_CHARS = 500;
 const MAX_BODY_BYTES = 32 * 1024; // input plus the conversation state
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAT_TIMEOUT_MS = 10000;
 const WARM_TIMEOUT_MS = 25000; // the first load of a bot can be slow
 
@@ -91,12 +92,19 @@ export async function onRequestPost(context) {
     return json({ error: 'state must be an object.' }, 400);
   }
 
+  // The chat window makes the id: one UUID for each conversation. The chat
+  // service uses it to keep the turns of a conversation together in its log.
+  const conversationId = payload.conversation_id;
+  if (typeof conversationId !== 'string' || !UUID.test(conversationId)) {
+    return json({ error: 'conversation_id must be a UUID.' }, 400);
+  }
+
   let response;
   try {
     response = await fetch(upstream, {
       method: 'POST',
       headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
-      body: JSON.stringify({ botid: botId, input, state }),
+      body: JSON.stringify({ botid: botId, input, state, conversation_id: conversationId }),
       signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
     });
   } catch (error) {

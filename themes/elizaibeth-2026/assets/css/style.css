@@ -414,13 +414,6 @@ button, input { font: inherit; }
 .post-header .meta { margin-top: 1.1rem; }
 .post-header::after { display: block; width: 4rem; height: 6px; margin-top: 1.8rem; border-radius: 3px; content: ''; background: var(--cat); }
 
-.post-toc { margin: 0 0 2.4rem; padding: 1.1rem 1.4rem 1.2rem; border: 1.5px solid var(--rule); border-radius: var(--radius); background: var(--surface); font-family: var(--display); }
-.post-toc p { margin: 0 0 .5rem; font-weight: 800; font-size: 1rem; }
-.post-toc ol { margin: 0; padding: 0; list-style: none; }
-.post-toc li { padding: .15rem 0; font-size: .95rem; line-height: 1.4; }
-.post-toc li.is-sub { padding-left: 1.1rem; }
-.post-toc a { color: var(--ink); text-decoration: none; }
-.post-toc a:hover { color: var(--red-text); text-decoration: underline; }
 
 .post-content { font-size: 1.14rem; line-height: 1.75; overflow-wrap: anywhere; }
 .post-content p { margin: 0 0 1.4rem; }
@@ -642,7 +635,7 @@ button, input { font: inherit; }
   color: #261a2c;
 }
 .chat-head-robot { width: 1.9rem; height: 1.9rem; flex: none; }
-.chat-head h2 { flex: 1; margin: 0; font: 700 1.05rem/1.2 var(--display); }
+.chat-head h2 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font: 700 1.05rem/1.2 var(--display); text-overflow: ellipsis; white-space: nowrap; }
 .chat-head form { display: contents; }
 .chat-new, .chat-close {
   padding: .3rem .65rem;
@@ -719,7 +712,20 @@ button, input { font: inherit; }
 @media (max-width: 600px) {
   .chat-launch { right: 1rem; bottom: 1rem; padding: .5rem 1.25rem .5rem .6rem; font-size: 1.05rem; }
   .chat-launch-robot { width: 2.25rem; height: 2.25rem; }
-  .chat { inset: auto 0 0 0; width: 100%; max-width: 100%; height: min(34rem, 88dvh); border-width: 1.5px 0 0; border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+  /* On a phone the chat fills the screen. chat.js sets --chat-top and --chat-height
+     to the part of the screen the keyboard does not cover. */
+  .chat { inset: var(--chat-top, 0px) 0 auto 0; width: 100%; max-width: 100%; height: var(--chat-height, 100dvh); max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+  html.chat-open { overflow: hidden; }
+  /* Bigger targets for thumbs. */
+  .chat-head { padding: .5rem .75rem; }
+  .chat-new, .chat-close { min-height: 2.75rem; padding: .3rem .9rem; font-size: .85rem; }
+  .chat-message { max-width: 90%; }
+  .chat-message p { font-size: 1rem; }
+  .chat-replies button { min-height: 2.75rem; padding: .5rem 1rem; font-size: .95rem; }
+  /* 16px or more, or iOS zooms the page when the box gets focus. */
+  .chat-form input { min-height: 2.75rem; font-size: max(1rem, 16px); }
+  .chat-form .button { min-height: 2.75rem; }
+  .chat-note { padding-bottom: max(.6rem, env(safe-area-inset-bottom)); }
 }
 
 /* The only things that move on their own: the robot blinks, and at night the sunburst turns like a glitter ball. */

@@ -26,13 +26,28 @@
   // is sent with the next message. It is saved for this tab only, so the
   // conversation survives a move to another post.
   let state = null;
+  let conversationId = '';
   let messages = [];
   let busy = false;
   let warmed = false;
 
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  // A random (version 4) UUID. It names one conversation in the chat service's
+  // log. It says nothing about the visitor.
+  function newConversationId() {
+    if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, function (byte) { return byte.toString(16).padStart(2, '0'); }).join('');
+    return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-');
+  }
+
   function save() {
     try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify({ state: state, messages: messages.slice(-MAX_SAVED_MESSAGES) }));
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ conversationId: conversationId, state: state, messages: messages.slice(-MAX_SAVED_MESSAGES) }));
     } catch (error) { /* private browsing, or storage is full */ }
   }
 
@@ -41,6 +56,7 @@
       const saved = JSON.parse(sessionStorage.getItem(STORE_KEY));
       if (saved && Array.isArray(saved.messages)) {
         state = saved.state || null;
+        if (typeof saved.conversationId === 'string' && UUID.test(saved.conversationId)) conversationId = saved.conversationId;
         messages = saved.messages.filter(function (message) {
           return message && typeof message.text === 'string' && (message.who === 'bot' || message.who === 'you');
         });
@@ -50,6 +66,28 @@
 
   function scrollToEnd() {
     log.scrollTop = log.scrollHeight;
+  }
+
+  // On a phone, focus opens the keyboard, which hides half the conversation.
+  // So only a visitor with a mouse gets the cursor put in the box for them.
+  const touch = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  function focusInput() {
+    if (!touch) input.focus();
+  }
+
+  // On a phone the window fills the screen. The on-screen keyboard covers the
+  // bottom of the page without making the page shorter, so the window is sized
+  // to the part of the screen that is still visible. The message box then sits
+  // just above the keyboard. The CSS uses these two values on small screens only.
+  const view = window.visualViewport;
+  function fitToScreen() {
+    if (!view || view.scale > 1.01) return; // leave it alone while pinch-zoomed
+    dialog.style.setProperty('--chat-top', view.offsetTop + 'px');
+    dialog.style.setProperty('--chat-height', view.height + 'px');
+  }
+  function fitAndScroll() {
+    fitToScreen();
+    scrollToEnd();
   }
 
   // Replies are plain text. Web addresses become links. Nothing from a reply is
@@ -138,7 +176,7 @@
     fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ input: text, state: state }),
+      body: JSON.stringify({ input: text, state: state, conversation_id: conversationId }),
     })
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -163,7 +201,7 @@
       .finally(function () {
         setBusy(false);
         scrollToEnd();
-        input.focus();
+        focusInput();
       });
   }
 
@@ -188,11 +226,32 @@
       }
     }
     dialog.showModal();
+    // Stops the page behind from scrolling on a phone (see the CSS).
+    document.documentElement.classList.add('chat-open');
+    if (view) {
+      fitToScreen();
+      view.addEventListener('resize', fitAndScroll);
+      view.addEventListener('scroll', fitToScreen);
+    }
     scrollToEnd();
-    input.focus();
+    focusInput();
   }
 
+  dialog.addEventListener('close', function () {
+    document.documentElement.classList.remove('chat-open');
+    if (view) {
+      view.removeEventListener('resize', fitAndScroll);
+      view.removeEventListener('scroll', fitToScreen);
+    }
+  });
+
+  // A conversation carried over from another page keeps its id. Otherwise this
+  // page load starts a new one.
   restore();
+  if (!conversationId) {
+    conversationId = newConversationId();
+    save();
+  }
 
   launchers.forEach(function (launcher) {
     launcher.hidden = false;
@@ -211,10 +270,11 @@
     resetButton.addEventListener('click', function () {
       if (busy) return;
       state = null;
+      conversationId = newConversationId();
       messages = [];
       log.textContent = '';
       addMessage('bot', greeting);
-      input.focus();
+      focusInput();
     });
   }
 
@@ -223,6 +283,8 @@
     const text = input.value;
     if (!text.trim() || busy) return;
     input.value = '';
+    // Keeps the keyboard up on a phone, ready for the next message.
+    input.focus();
     send(text);
   });
 })();

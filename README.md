@@ -57,7 +57,7 @@ THE "PISS OFF, BOTS" LICENSE
 
 ## Chat window
 
-The Chat button on every page opens a chat with a Program Ogo bot. The page calls `/api/chat` on this site. That address is the function in `functions/api/chat.js`, which adds the API key and forwards the message to the chat service. The key is never in the page or in this repository.
+The Chat button on every page opens a chat with a Program OGo bot. The page calls `/api/chat` on this site. That address is the function in `functions/api/chat.js`, which adds the API key and forwards the message to the chat service. The key is never in the page or in this repository.
 
 The deploy uploads the `functions` folder with the site. The function reads three settings from the Cloudflare Pages project `elizaibeth` (Settings > Variables and Secrets, Production):
 
