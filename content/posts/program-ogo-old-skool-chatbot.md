@@ -1,10 +1,10 @@
 +++
 date = '2026-12-30T08:00:00+00:00'
-draft = true
+draft = false
 title = 'My old skool chatbot Program OGo'
 description = 'I wanted a chatbot that was not an LLM, to test a theory: with millions of data points the best non LLM chatbot could be at least as good as the worst LLM chatbot.'
-categories = ["Projects"]
-tags = ["chatbots","aiml","program-o","Program OGo"]
+categories = ["Code","Projects"]
+tags = ["chatbots","aiml","programming","robots"]
 +++
 
 ![A white cartoon bunny in pixel sunglasses peeping over a laptop with a code symbol on the lid](/images/program-ogo-bunny.jpg)
