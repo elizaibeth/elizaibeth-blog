@@ -7,6 +7,8 @@
   const STORE_KEY = 'chat';
   const MAX_SAVED_MESSAGES = 60;
   const UNAVAILABLE = 'Sorry, the chat is not working right now. Please try again later.';
+  const TYPE_TICK_MS = 20; // the time between two steps of a reply that is typed out
+  const TYPE_MAX_TICKS = 120; // the most steps for one reply
 
   const script = document.currentScript;
   const botName = (script && script.dataset.botName) || 'Robot';
@@ -29,7 +31,7 @@
   let conversationId = '';
   let messages = [];
   let busy = false;
-  let warmed = false;
+  let warming = null; // the request that loads the bot, when one was made
 
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -71,6 +73,7 @@
   // On a phone, focus opens the keyboard, which hides half the conversation.
   // So only a visitor with a mouse gets the cursor put in the box for them.
   const touch = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  const lessMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function focusInput() {
     if (!touch) input.focus();
   }
@@ -91,23 +94,84 @@
   }
 
   // Replies are plain text. Web addresses become links. Nothing from a reply is
-  // ever inserted as HTML.
-  function fillText(element, text) {
-    element.textContent = '';
+  // ever inserted as HTML. This splits a reply into plain parts and link parts.
+  function textParts(text) {
+    const parts = [];
     const pattern = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>"')\]]+)/g;
     let last = 0;
     let match;
     while ((match = pattern.exec(text)) !== null) {
-      element.append(text.slice(last, match.index));
-      const link = document.createElement('a');
-      link.href = match[2] || match[3];
-      link.textContent = match[1] || match[3];
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      element.append(link);
+      parts.push({ text: text.slice(last, match.index) });
+      parts.push({ text: match[1] || match[3], href: match[2] || match[3] });
       last = pattern.lastIndex;
     }
-    element.append(text.slice(last));
+    parts.push({ text: text.slice(last) });
+    return parts;
+  }
+
+  // An empty node for one part. The caller puts the words in.
+  function partNode(part) {
+    if (!part.href) return document.createTextNode('');
+    const link = document.createElement('a');
+    link.href = part.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
+
+  function fillText(element, text) {
+    element.textContent = '';
+    textParts(text).forEach(function (part) {
+      const node = partNode(part);
+      node.textContent = part.text;
+      element.append(node);
+    });
+  }
+
+  // Writes a reply a few letters at a time, as if the bot types it. The chat
+  // service sends the whole reply at once, so this is for show only. A long
+  // reply takes bigger steps, so no reply takes longer than about 2.5 seconds.
+  // A visitor who asked for less motion gets the whole reply at once.
+  function typeText(element, text, done) {
+    if (lessMotion) {
+      fillText(element, text);
+      done();
+      return;
+    }
+    element.textContent = '';
+    const parts = textParts(text).map(function (part) {
+      return { chars: Array.from(part.text), href: part.href };
+    });
+    const total = parts.reduce(function (sum, part) { return sum + part.chars.length; }, 0);
+    const step = Math.max(1, Math.ceil(total / TYPE_MAX_TICKS));
+    let index = 0;
+    let at = 0;
+    let node = null;
+    const timer = setInterval(function () {
+      // A hidden tab runs timers slowly, so there the rest is written at once.
+      let left = document.hidden ? Infinity : step;
+      while (left > 0 && index < parts.length) {
+        const part = parts[index];
+        if (!node) {
+          node = partNode(part);
+          element.append(node);
+        }
+        const chunk = part.chars.slice(at, at + left);
+        node.textContent += chunk.join('');
+        at += chunk.length;
+        left -= chunk.length;
+        if (at >= part.chars.length) {
+          index += 1;
+          at = 0;
+          node = null;
+        }
+      }
+      scrollToEnd();
+      if (index >= parts.length) {
+        clearInterval(timer);
+        done();
+      }
+    }, TYPE_TICK_MS);
   }
 
   function addRow(who, text) {
@@ -173,11 +237,23 @@
     body.setAttribute('aria-label', botName + ' is thinking');
     body.innerHTML = '<i></i><i></i><i></i>';
 
-    fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ input: text, state: state, conversation_id: conversationId }),
-    })
+    function finish() {
+      log.removeAttribute('aria-busy');
+      setBusy(false);
+      scrollToEnd();
+      focusInput();
+    }
+
+    // If the bot is still loading, the message waits for it. Otherwise the
+    // chat service would start a second load for the message.
+    Promise.resolve(warming)
+      .then(function () {
+        return fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ input: text, state: state, conversation_id: conversationId }),
+        });
+      })
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
@@ -185,31 +261,33 @@
       .then(function (data) {
         state = data.state || null;
         const reply = data.response || '…';
-        body.className = '';
-        body.removeAttribute('aria-label');
-        fillText(body, reply);
+        // Saved now, so the whole reply is kept if the visitor leaves the page
+        // while it is typed out.
         messages.push({ who: 'bot', text: reply });
         save();
-        addReplies(data.rich);
+        body.className = '';
+        body.removeAttribute('aria-label');
+        // A screen reader waits for the end, then reads the reply once.
+        log.setAttribute('aria-busy', 'true');
+        typeText(body, reply, function () {
+          addReplies(data.rich);
+          finish();
+        });
       })
       .catch(function () {
         // Not saved, so a failed turn does not come back after a page change.
         body.className = '';
         body.removeAttribute('aria-label');
         body.textContent = UNAVAILABLE;
-      })
-      .finally(function () {
-        setBusy(false);
-        scrollToEnd();
-        focusInput();
+        finish();
       });
   }
 
   // Ask the server to load the bot once per page, so the first reply is quicker.
+  // A failure is ignored: the first message then loads the bot itself.
   function warm() {
-    if (warmed) return;
-    warmed = true;
-    fetch(API_URL, {
+    if (warming) return;
+    warming = fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ warm: true }),
@@ -255,6 +333,11 @@
 
   launchers.forEach(function (launcher) {
     launcher.hidden = false;
+    // The bot starts to load when the visitor goes for the button: a mouse over
+    // it, a finger on it, or the Tab key. That is a moment before the click.
+    launcher.addEventListener('pointerenter', warm);
+    launcher.addEventListener('pointerdown', warm);
+    launcher.addEventListener('focus', warm);
     launcher.addEventListener('click', function (event) {
       event.preventDefault();
       openChat();
