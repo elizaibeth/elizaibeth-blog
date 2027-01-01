@@ -15,6 +15,11 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CHAT_TIMEOUT_MS = 10000;
 const WARM_TIMEOUT_MS = 25000; // the first load of a bot can be slow
 
+// What the chat service is told about the visitor. The blog has no accounts,
+// so every visitor is a guest. It is set here, not in the page, so a visitor
+// cannot change it.
+const CLIENT_META = { user_type: 'guest' };
+
 function json(body, status) {
   return new Response(JSON.stringify(body), {
     status: status || 200,
@@ -34,7 +39,7 @@ function sameOrigin(request) {
   }
 }
 
-// Turns .../api/chat into .../api/bot/<botid>/load on the same service.
+// Turns .../api/chat into .../api/bot/<bot_id>/load on the same service.
 function loadUrl(chatUrl, botId) {
   const suffix = '/api/chat';
   if (!chatUrl.endsWith(suffix)) return '';
@@ -104,7 +109,13 @@ export async function onRequestPost(context) {
     response = await fetch(upstream, {
       method: 'POST',
       headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
-      body: JSON.stringify({ botid: botId, input, state, conversation_id: conversationId }),
+      body: JSON.stringify({
+        bot_id: botId,
+        input,
+        state,
+        conversation_id: conversationId,
+        client_meta: CLIENT_META,
+      }),
       signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
     });
   } catch (error) {

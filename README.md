@@ -67,7 +67,7 @@ The deploy uploads the `functions` folder with the site. The function reads thre
 | `CHAT_API_KEY` | The API key of this blog's client. Add it as a secret |
 | `CHAT_BOT_ID` | The bot to talk to, for example `ogo` |
 
-Create the key in the `programogo-bot` project with `make api-key-add NAME=elizaibeth-blog BOTS=<botid>`. Set the three values before the deploy that should use them. Without them, the chat window says that it is not working.
+Create the key in the `programogo-bot` project with `make api-key-add NAME=elizaibeth-blog BOTS=<bot_id>`. Set the three values before the deploy that should use them. Without them, the chat window says that it is not working.
 
 The words in the chat window (`name`, `title`, `greeting`) are in `[params.chat]` in `hugo.toml`. Set `enabled = false` there to hide the chat.
 
